@@ -100,7 +100,7 @@
           <p class="font-bold">正確に測るための2つのお願い</p>
           <ul class="list-disc list-inside space-y-0.5 text-amber-800">
             <li>TEST A・B中は<strong>声に出したり唇を動かしたりせず</strong>、普段通りに黙読してください。</li>
-            <li>PCはキーボード（<kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">F</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">J</kbd>）、スマホは画面下のボタンで操作できます。</li>
+            <li>PCはキーボード（<kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">←</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">→</kbd> または <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">Z</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">X</kbd>）、スマホは画面下のボタンで操作できます。</li>
           </ul>
         </div>
 
@@ -177,13 +177,13 @@
 
         <!-- Response Buttons -->
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
-          <button id="btn-resp-left" type="button" class="py-4 sm:py-5 px-4 rounded-xl border-2 border-rose-200 bg-rose-50/50 hover:bg-rose-100/70 active:scale-[0.98] text-rose-800 font-bold text-base sm:text-lg transition flex flex-col items-center justify-center gap-1">
-            <span id="btn-resp-left-label">× 誤字あり</span>
-            <span class="text-[11px] font-mono text-rose-500 hidden sm:inline">キー [F] または [←]</span>
+          <button id="btn-resp-left" type="button" class="py-4 sm:py-5 px-4 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/70 active:scale-[0.98] text-emerald-800 font-bold text-base sm:text-lg transition flex flex-col items-center justify-center gap-1">
+            <span id="btn-resp-left-label">○ 正しい</span>
+            <span class="text-[11px] font-mono text-emerald-600 hidden sm:inline">キー [←] または [Z]</span>
           </button>
-          <button id="btn-resp-right" type="button" class="py-4 sm:py-5 px-4 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/70 active:scale-[0.98] text-emerald-800 font-bold text-base sm:text-lg transition flex flex-col items-center justify-center gap-1">
-            <span id="btn-resp-right-label">○ 正しい</span>
-            <span class="text-[11px] font-mono text-emerald-600 hidden sm:inline">キー [J] または [→]</span>
+          <button id="btn-resp-right" type="button" class="py-4 sm:py-5 px-4 rounded-xl border-2 border-rose-200 bg-rose-50/50 hover:bg-rose-100/70 active:scale-[0.98] text-rose-800 font-bold text-base sm:text-lg transition flex flex-col items-center justify-center gap-1">
+            <span id="btn-resp-right-label">× 誤字あり</span>
+            <span class="text-[11px] font-mono text-rose-500 hidden sm:inline">キー [→] または [X]</span>
           </button>
         </div>
       </div>
@@ -230,11 +230,11 @@
         <div id="testc-choices" class="grid grid-cols-2 gap-3 sm:gap-4 opacity-40 pointer-events-none transition-opacity">
           <button id="btn-testc-left" type="button" class="py-4 px-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100 active:scale-[0.98] text-indigo-900 font-bold text-base sm:text-lg transition flex flex-col items-center">
             <span id="testc-opt-left">選択肢1</span>
-            <span class="text-[11px] font-mono text-indigo-400 hidden sm:inline">キー [F] または [←]</span>
+            <span class="text-[11px] font-mono text-indigo-400 hidden sm:inline">キー [←] または [Z]</span>
           </button>
           <button id="btn-testc-right" type="button" class="py-4 px-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100 active:scale-[0.98] text-indigo-900 font-bold text-base sm:text-lg transition flex flex-col items-center">
             <span id="testc-opt-right">選択肢2</span>
-            <span class="text-[11px] font-mono text-indigo-400 hidden sm:inline">キー [J] または [→]</span>
+            <span class="text-[11px] font-mono text-indigo-400 hidden sm:inline">キー [→] または [X]</span>
           </button>
         </div>
       </div>
@@ -507,7 +507,7 @@
       <div class="text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed">
         <p><strong>TEST A（同音異義語トラップ）</strong>：浅野・横澤 (2004, 2005) および Sakuma et al. (1998) に基づく2×2統制設計。「同音・視覚類似」「同音・視覚非類似」「非同音・視覚類似」「無関係誤字」を比較し、視覚的見落としを差し引いた純粋な音韻干渉を抽出します。</p>
         <p><strong>TEST B（漢字→音韻変換）</strong>：Nedergaard &amp; Lupyan (2024, <em>Psychological Science</em>) の無内言（Anendophasia）研究で最も群間差が出た視覚→音韻判断の日本語版。字面からは判別できない「ん／っ」の有無を時間制限下で判定します。</p>
-        <p><strong>TEST C（構音抑制 vs 指タッピング）</strong>：稲継 (2022) および Baddeley et al. (1981) に基づく二重課題法。120 BPM の「1・2・3・4」唱和と指タッピングの差分をとることで、一般的な注意負荷を除いた純粋な音韻ループ依存度を測ります。</p>
+        <p><strong>TEST C（構音抑制 vs 指タッピング）</strong>：稲継・日髙 (2022) および Baddeley et al. (1981) に基づく二重課題法。120 BPM の「1・2・3・4」唱和と指タッピングの差分をとることで、一般的な注意負荷を除いた純粋な音韻ループ依存度を測ります。</p>
         <p><strong>事後アンケート</strong>：テスト前に「脳内音声の有無」を聞くとプライミング（冷蔵庫の電気現象）が起きるため、あえて全テスト終了後に配置しています。</p>
       </div>
       <div class="pt-2 flex justify-end">
@@ -531,57 +531,90 @@
     // 1. SCIENTIFICALLY CONTROLLED JAPANESE STIMULI
     // =========================================================================
 
-    // TEST A: 2x2 Controlled Homophone Proofreading (12-15 chars, accent-matched)
+    // TEST A: 2x2 Controlled Homophone Proofreading (11-15 chars, independent everyday frames)
     // Types: 'OK' (correct), 'HS' (homophone+visual similar), 'HD' (homophone+visual dissimilar),
     //        'NS' (non-homophone+visual similar), 'UD' (unrelated error)
     const TEST_A_PRACTICE = [
       { text: '朝の海岸で犬と散歩をした', isCorrect: true, cond: 'OK', note: '正文' },
       { text: 'テストの点数に大変満足した', isCorrect: true, cond: 'OK', note: '正文' },
-      { text: '音楽室でピアノの演奏を効いた', isCorrect: false, cond: 'HD', note: '誤字（聴いた→効いた）' },
+      { text: '雨上がりの空に大きな二時が出た', isCorrect: false, cond: 'HD', note: '誤字（虹→二時）' },
       { text: '朝の台所で冷たい鉛筆を飲んだ', isCorrect: false, cond: 'UD', note: '誤字（水→鉛筆）' }
     ];
 
     const TEST_A_POOL = [
-      // HS: Homophone + Visually Similar (4)
-      { text: '受付で身分の照明を求められる', isCorrect: false, cond: 'HS', target: '照明(正:証明)' },
-      { text: 'それ意外の案はなかった', isCorrect: false, cond: 'HS', target: '意外(正:以外)' },
-      { text: '次の駅まで電車で異動する', isCorrect: false, cond: 'HS', target: '異動(正:移動)' },
-      { text: '南国の温暖な機構が好きだ', isCorrect: false, cond: 'HS', target: '機構(正:気候)' },
-      // HD: Homophone + Visually Dissimilar (4)
-      { text: '心から君の検討を祈る', isCorrect: false, cond: 'HD', target: '検討(正:健闘)' },
-      { text: 'とても厚いお茶を飲んだ', isCorrect: false, cond: 'HD', target: '厚い(正:熱い)' },
-      { text: '新聞汽車が現場を取材した', isCorrect: false, cond: 'HD', target: '汽車(正:記者)' },
-      { text: '駅前の講演で鳩に餌をやる', isCorrect: false, cond: 'HD', target: '講演(正:公園)' },
-      // NS: Non-Homophone + Visually Similar (4)
-      { text: '受付で身分の発明を求められる', isCorrect: false, cond: 'NS', target: '発明(正:証明)' },
-      { text: 'それ以南の案はなかった', isCorrect: false, cond: 'NS', target: '以南(正:以外)' },
-      { text: '次の駅まで電車で振動する', isCorrect: false, cond: 'NS', target: '振動(正:移動)' },
-      { text: '南国の温暖な機嫌が好きだ', isCorrect: false, cond: 'NS', target: '機嫌(正:気候)' },
-      // UD: Unrelated Error (4)
-      { text: '心から君の余白を祈る', isCorrect: false, cond: 'UD', target: '余白(正:健闘)' },
-      { text: 'とても広いお茶を飲んだ', isCorrect: false, cond: 'UD', target: '広い(正:熱い)' },
-      { text: '新聞電灯が現場を取材した', isCorrect: false, cond: 'UD', target: '電灯(正:記者)' },
-      { text: '駅前の毛布で鳩に餌をやる', isCorrect: false, cond: 'UD', target: '毛布(正:公園)' },
-      // OK: Correct Sentences (16)
-      { text: '友達と駅前の公園を歩いた', isCorrect: true, cond: 'OK', target: '' },
-      { text: '熱いお茶をゆっくり飲んだ', isCorrect: true, cond: 'OK', target: '' },
-      { text: '受付で身分の証明を求められる', isCorrect: true, cond: 'OK', target: '' },
-      { text: '新聞記者が事件を取材した', isCorrect: true, cond: 'OK', target: '' },
-      { text: '南国の温暖な気候が好きだ', isCorrect: true, cond: 'OK', target: '' },
-      { text: '心から君の健闘を祈る', isCorrect: true, cond: 'OK', target: '' },
-      { text: '次の駅まで電車で移動する', isCorrect: true, cond: 'OK', target: '' },
-      { text: 'それ以外の案はなかった', isCorrect: true, cond: 'OK', target: '' },
-      { text: '静かな図書館で本を読んだ', isCorrect: true, cond: 'OK', target: '' },
-      { text: '冬の朝に白い息を吐いた', isCorrect: true, cond: 'OK', target: '' },
-      { text: '新しい計画を会議で話す', isCorrect: true, cond: 'OK', target: '' },
-      { text: '大事な書類を机に置いた', isCorrect: true, cond: 'OK', target: '' },
-      { text: '明日の天気をアプリで見る', isCorrect: true, cond: 'OK', target: '' },
-      { text: '電車が定刻通りに発車した', isCorrect: true, cond: 'OK', target: '' },
-      { text: '大きな荷物を持って帰った', isCorrect: true, cond: 'OK', target: '' },
-      { text: '古い写真をアルバムに貼る', isCorrect: true, cond: 'OK', target: '' }
+      // HS: Homophone + Visually Similar (8)
+      { text: '近所の人はみんな新設だった', isCorrect: false, cond: 'HS', target: '新設(正:親切)' },
+      { text: '玄関の証明をつけて靴を脱ぐ', isCorrect: false, cond: 'HS', target: '証明(正:照明)' },
+      { text: '皿の上のごはんを前部食べた', isCorrect: false, cond: 'HS', target: '前部(正:全部)' },
+      { text: '呼ばれて大きな声で変事をした', isCorrect: false, cond: 'HS', target: '変事(正:返事)' },
+      { text: '工場で大きな機会を動かした', isCorrect: false, cond: 'HS', target: '機会(正:機械)' },
+      { text: '教室で先制にノートを見せた', isCorrect: false, cond: 'HS', target: '先制(正:先生)' },
+      { text: '今日は不通どおり七時に起きた', isCorrect: false, cond: 'HS', target: '不通(正:普通)' },
+      { text: '時分の部屋は毎日きれいにする', isCorrect: false, cond: 'HS', target: '時分(正:自分)' },
+      // HD: Homophone + Visually Dissimilar (8)
+      { text: '駅前の講演で鳩に餌をやった', isCorrect: false, cond: 'HD', target: '講演(正:公園)' },
+      { text: 'ビルの怪談を三階まで上った', isCorrect: false, cond: 'HD', target: '怪談(正:階段)' },
+      { text: '晴れた日に外で選択物を干した', isCorrect: false, cond: 'HD', target: '選択(正:洗濯)' },
+      { text: '夜中に大きな自信で家が揺れた', isCorrect: false, cond: 'HD', target: '自信(正:地震)' },
+      { text: '冷凍庫から肉を出して回答した', isCorrect: false, cond: 'HD', target: '回答(正:解凍)' },
+      { text: '約束の次官より五分早く着いた', isCorrect: false, cond: 'HD', target: '次官(正:時間)' },
+      { text: '店の前で児童ドアが急に開いた', isCorrect: false, cond: 'HD', target: '児童(正:自動)' },
+      { text: '明日の転機をテレビで調べた', isCorrect: false, cond: 'HD', target: '転機(正:天気)' },
+      // NS: Non-Homophone + Visually Similar (8)
+      { text: 'コップに冷たい牛肉を注いだ', isCorrect: false, cond: 'NS', target: '牛肉(正:牛乳)' },
+      { text: '改札口で駅員に切手を見せた', isCorrect: false, cond: 'NS', target: '切手(正:切符)' },
+      { text: '借りた本を図書館へ返金した', isCorrect: false, cond: 'NS', target: '返金(正:返却)' },
+      { text: '机の上の時給が六時を指した', isCorrect: false, cond: 'NS', target: '時給(正:時計)' },
+      { text: '夏のプールで水道を習っている', isCorrect: false, cond: 'NS', target: '水道(正:水泳)' },
+      { text: '妹は毎朝歩いて学年に通う', isCorrect: false, cond: 'NS', target: '学年(正:学校)' },
+      { text: '祖母に長い手首を書いて出した', isCorrect: false, cond: 'NS', target: '手首(正:手紙)' },
+      { text: '父は毎朝リビングで新品を読む', isCorrect: false, cond: 'NS', target: '新品(正:新聞)' },
+      // UD: Unrelated Error (8)
+      { text: '雨の日は大きな机をさして歩く', isCorrect: false, cond: 'UD', target: '机(正:傘)' },
+      { text: 'お腹がすいたので靴を食べた', isCorrect: false, cond: 'UD', target: '靴(正:ご飯)' },
+      { text: '青い空を白い魚が飛んでいる', isCorrect: false, cond: 'UD', target: '魚(正:鳥)' },
+      { text: 'ノートに長い大根で字を書いた', isCorrect: false, cond: 'UD', target: '大根(正:鉛筆)' },
+      { text: '庭の花壇に赤い椅子が咲いた', isCorrect: false, cond: 'UD', target: '椅子(正:花)' },
+      { text: '暗い部屋で天井のりんごをつけた', isCorrect: false, cond: 'UD', target: 'りんご(正:電気)' },
+      { text: '鍋にたっぷりの石を入れて煮る', isCorrect: false, cond: 'UD', target: '石(正:水)' },
+      { text: '枝に止まった帽子が鳴いている', isCorrect: false, cond: 'UD', target: '帽子(正:鳥)' },
+      // OK: Correct Sentences (32)
+      { text: '今朝は早起きして窓を開けた', isCorrect: true, cond: 'OK', target: '' },
+      { text: '夏休みに青い海へ泳ぎに行った', isCorrect: true, cond: 'OK', target: '' },
+      { text: '商店街の店で甘い菓子を買った', isCorrect: true, cond: 'OK', target: '' },
+      { text: '放課後に広い校庭を元気に走った', isCorrect: true, cond: 'OK', target: '' },
+      { text: '日曜日に博物館へ出かけた', isCorrect: true, cond: 'OK', target: '' },
+      { text: '冷蔵庫から冷たい麦茶を出す', isCorrect: true, cond: 'OK', target: '' },
+      { text: '自転車のかごに荷物を入れた', isCorrect: true, cond: 'OK', target: '' },
+      { text: '新しいノートに名前を書いた', isCorrect: true, cond: 'OK', target: '' },
+      { text: '雨上がりの道をゆっくり歩いた', isCorrect: true, cond: 'OK', target: '' },
+      { text: 'お正月に親戚の家へ遊びに行く', isCorrect: true, cond: 'OK', target: '' },
+      { text: '台風の日は家で静かに過ごす', isCorrect: true, cond: 'OK', target: '' },
+      { text: '冬休みに雪だるまを作った', isCorrect: true, cond: 'OK', target: '' },
+      { text: '桜の花がきれいに咲いている', isCorrect: true, cond: 'OK', target: '' },
+      { text: 'お弁当箱をきれいに洗った', isCorrect: true, cond: 'OK', target: '' },
+      { text: '寝る前に必ず歯を磨いている', isCorrect: true, cond: 'OK', target: '' },
+      { text: '赤いトマトをサラダに入れる', isCorrect: true, cond: 'OK', target: '' },
+      { text: '休日の午後に部屋で本を読む', isCorrect: true, cond: 'OK', target: '' },
+      { text: 'バスに乗って美術館へ向かう', isCorrect: true, cond: 'OK', target: '' },
+      { text: '朝のうちに宿題を終わらせた', isCorrect: true, cond: 'OK', target: '' },
+      { text: 'カバンの中から鍵を取り出す', isCorrect: true, cond: 'OK', target: '' },
+      { text: '運動会でリレーの選手になった', isCorrect: true, cond: 'OK', target: '' },
+      { text: '秋になると木の葉が赤くなる', isCorrect: true, cond: 'OK', target: '' },
+      { text: '動物が好きで図鑑をよく見る', isCorrect: true, cond: 'OK', target: '' },
+      { text: '寒い夜に熱いうどんを食べた', isCorrect: true, cond: 'OK', target: '' },
+      { text: '日曜の朝に部屋の掃除をする', isCorrect: true, cond: 'OK', target: '' },
+      { text: '白い猫が窓辺で眠っている', isCorrect: true, cond: 'OK', target: '' },
+      { text: '大きな声で朝のあいさつをした', isCorrect: true, cond: 'OK', target: '' },
+      { text: '友人の誕生日にケーキを食べた', isCorrect: true, cond: 'OK', target: '' },
+      { text: '春になって庭の草が伸びた', isCorrect: true, cond: 'OK', target: '' },
+      { text: '遠くの山に白い雲がかかった', isCorrect: true, cond: 'OK', target: '' },
+      { text: '夕方に空がオレンジ色に染まる', isCorrect: true, cond: 'OK', target: '' },
+      { text: '夏祭りで大きな太鼓が鳴った', isCorrect: true, cond: 'OK', target: '' }
     ];
 
     // TEST B: Kanji -> Phonology Judgment ("Does reading contain ん or っ?")
+    // 48 pool items: 96 unique kanji, all 3-4 morae, exactly one ん/っ in YES, zero つ in NO
     const TEST_B_PRACTICE = [
       { word: '音楽', reading: 'おんがく', hasTarget: true },
       { word: '手紙', reading: 'てがみ', hasTarget: false },
@@ -590,60 +623,100 @@
     ];
 
     const TEST_B_POOL = [
-      // YES (12)
-      { word: '学校', reading: 'がっこう', hasTarget: true },
-      { word: '新聞', reading: 'しんぶん', hasTarget: true },
+      // YES (24: 12 ん + 12 っ, single occurrence only)
       { word: '天気', reading: 'てんき', hasTarget: true },
-      { word: '切手', reading: 'きって', hasTarget: true },
-      { word: '電話', reading: 'でんわ', hasTarget: true },
-      { word: '雑誌', reading: 'ざっし', hasTarget: true },
+      { word: '時間', reading: 'じかん', hasTarget: true },
       { word: '散歩', reading: 'さんぽ', hasTarget: true },
-      { word: '発表', reading: 'はっぴょう', hasTarget: true },
-      { word: '安心', reading: 'あんしん', hasTarget: true },
-      { word: '出発', reading: 'しゅっぱつ', hasTarget: true },
-      { word: '簡単', reading: 'かんたん', hasTarget: true },
+      { word: '写真', reading: 'しゃしん', hasTarget: true },
+      { word: '意見', reading: 'いけん', hasTarget: true },
+      { word: '漢字', reading: 'かんじ', hasTarget: true },
+      { word: '弁当', reading: 'べんとう', hasTarget: true },
+      { word: '神社', reading: 'じんじゃ', hasTarget: true },
+      { word: '危険', reading: 'きけん', hasTarget: true },
+      { word: '銀行', reading: 'ぎんこう', hasTarget: true },
+      { word: '公園', reading: 'こうえん', hasTarget: true },
+      { word: '階段', reading: 'かいだん', hasTarget: true },
+      { word: '学校', reading: 'がっこう', hasTarget: true },
+      { word: '雑誌', reading: 'ざっし', hasTarget: true },
       { word: '結果', reading: 'けっか', hasTarget: true },
-      // NO (12)
-      { word: '学生', reading: 'がくせい', hasTarget: false },
-      { word: '時計', reading: 'とけい', hasTarget: false },
-      { word: '季節', reading: 'きせつ', hasTarget: false },
-      { word: '計画', reading: 'けいかく', hasTarget: false },
+      { word: '発表', reading: 'はっぴょう', hasTarget: true },
+      { word: '特急', reading: 'とっきゅう', hasTarget: true },
+      { word: '食器', reading: 'しょっき', hasTarget: true },
+      { word: '合宿', reading: 'がっしゅく', hasTarget: true },
+      { word: '列車', reading: 'れっしゃ', hasTarget: true },
+      { word: '鉄橋', reading: 'てっきょう', hasTarget: true },
+      { word: '失敗', reading: 'しっぱい', hasTarget: true },
+      { word: '実家', reading: 'じっか', hasTarget: true },
+      { word: '国旗', reading: 'こっき', hasTarget: true },
+      // NO (24: zero ん/っ, zero つ, zero jukujikun)
+      { word: '予定', reading: 'よてい', hasTarget: false },
       { word: '理由', reading: 'りゆう', hasTarget: false },
-      { word: '地図', reading: 'ちず', hasTarget: false },
+      { word: '会議', reading: 'かいぎ', hasTarget: false },
+      { word: '読書', reading: 'どくしょ', hasTarget: false },
+      { word: '世界', reading: 'せかい', hasTarget: false },
       { word: '未来', reading: 'みらい', hasTarget: false },
       { word: '仕事', reading: 'しごと', hasTarget: false },
-      { word: '会議', reading: 'かいぎ', hasTarget: false },
-      { word: '空気', reading: 'くうき', hasTarget: false },
+      { word: '宇宙', reading: 'うちゅう', hasTarget: false },
+      { word: '平和', reading: 'へいわ', hasTarget: false },
+      { word: '掃除', reading: 'そうじ', hasTarget: false },
+      { word: '水泳', reading: 'すいえい', hasTarget: false },
+      { word: '魔法', reading: 'まほう', hasTarget: false },
+      { word: '道路', reading: 'どうろ', hasTarget: false },
+      { word: '太陽', reading: 'たいよう', hasTarget: false },
+      { word: '地球', reading: 'ちきゅう', hasTarget: false },
       { word: '映画', reading: 'えいが', hasTarget: false },
-      { word: '世界', reading: 'せかい', hasTarget: false }
+      { word: '友達', reading: 'ともだち', hasTarget: false },
+      { word: '歴史', reading: 'れきし', hasTarget: false },
+      { word: '英語', reading: 'えいご', hasTarget: false },
+      { word: '体育', reading: 'たいいく', hasTarget: false },
+      { word: '努力', reading: 'どりょく', hasTarget: false },
+      { word: '希望', reading: 'きぼう', hasTarget: false },
+      { word: '笑顔', reading: 'えがお', hasTarget: false },
+      { word: '台風', reading: 'たいふう', hasTarget: false }
     ];
 
-    // TEST C: 100% Symmetric Reversible Sentences (OSV order, 1st:2nd = 4:4 balanced)
+    // TEST C: 100% Active-Question Reversible Sentences (10-13 chars, SOV / OSV pools)
     const TEST_C_PRACTICE = [
-      { sentence: '森を岡田が駅まで送った', question: '送られたのは？', options: ['森', '岡田'], answer: '森' },
-      { sentence: '原田を藤本が遠くから呼んだ', question: '呼んだのは？', options: ['原田', '藤本'], answer: '藤本' }
+      { sentence: '石川が橋本を案内した', question: '案内したのは？', options: ['石川', '橋本'], answer: '石川', wordOrder: 'SOV' },
+      { sentence: '菊池を遠藤が引き止めた', question: '引き止めたのは？', options: ['菊池', '遠藤'], answer: '遠藤', wordOrder: 'OSV' }
     ];
 
-    const TEST_C_SET1 = [
-      { sentence: '佐藤を鈴木が呼び止めた', question: '呼び止めたのは？', options: ['佐藤', '鈴木'], answer: '鈴木' },
-      { sentence: '田中を山本が案内した', question: '案内されたのは？', options: ['田中', '山本'], answer: '田中' },
-      { sentence: '林を斉藤が写真に撮った', question: '写真を撮ったのは？', options: ['林', '斉藤'], answer: '斉藤' },
-      { sentence: '中村を小林が引き止めた', question: '引き止められたのは？', options: ['中村', '小林'], answer: '中村' },
-      { sentence: '青い車を赤い車が追い抜いた', question: '追い抜いたのは？', options: ['青い車', '赤い車'], answer: '赤い車' },
-      { sentence: '赤チームを白チームが押し込んだ', question: '押し込まれたのは？', options: ['赤チーム', '白チーム'], answer: '赤チーム' },
-      { sentence: 'ウサギをリスが草むらで見つけた', question: '見つけたのは？', options: ['ウサギ', 'リス'], answer: 'リス' },
-      { sentence: '猫を犬が庭で追いかけた', question: '追いかけられたのは？', options: ['猫', '犬'], answer: '猫' }
+    const TEST_C_SOV_POOL = [
+      { sentence: '鈴木が佐藤を呼び止めた', question: '呼び止めたのは？', options: ['鈴木', '佐藤'], answer: '鈴木', wordOrder: 'SOV' },
+      { sentence: '田中が山本を見送った', question: '見送ったのは？', options: ['田中', '山本'], answer: '田中', wordOrder: 'SOV' },
+      { sentence: '中村が小林を見つけた', question: '見つけたのは？', options: ['中村', '小林'], answer: '中村', wordOrder: 'SOV' },
+      { sentence: '加藤が吉田を手伝った', question: '手伝ったのは？', options: ['加藤', '吉田'], answer: '加藤', wordOrder: 'SOV' },
+      { sentence: '高橋が伊藤を出迎えた', question: '出迎えたのは？', options: ['高橋', '伊藤'], answer: '高橋', wordOrder: 'SOV' },
+      { sentence: '渡辺が松本を励ました', question: '励ましたのは？', options: ['渡辺', '松本'], answer: '渡辺', wordOrder: 'SOV' },
+      { sentence: '井上が木村を招待した', question: '招待したのは？', options: ['井上', '木村'], answer: '井上', wordOrder: 'SOV' },
+      { sentence: '清水が山口を応援した', question: '応援したのは？', options: ['清水', '山口'], answer: '清水', wordOrder: 'SOV' },
+      { sentence: '阿部が池田を見守った', question: '見守ったのは？', options: ['阿部', '池田'], answer: '阿部', wordOrder: 'SOV' },
+      { sentence: '斎藤が森田を訪問した', question: '訪問したのは？', options: ['斎藤', '森田'], answer: '斎藤', wordOrder: 'SOV' },
+      { sentence: '青木が藤井を撮影した', question: '撮影したのは？', options: ['青木', '藤井'], answer: '青木', wordOrder: 'SOV' },
+      { sentence: '西村が福田を説得した', question: '説得したのは？', options: ['西村', '福田'], answer: '西村', wordOrder: 'SOV' },
+      { sentence: '太田が三浦を紹介した', question: '紹介したのは？', options: ['太田', '三浦'], answer: '太田', wordOrder: 'SOV' },
+      { sentence: '岡本が松田を待ち受けた', question: '待ち受けたのは？', options: ['岡本', '松田'], answer: '岡本', wordOrder: 'SOV' },
+      { sentence: '石井が前田を連れてきた', question: '連れてきたのは？', options: ['石井', '前田'], answer: '石井', wordOrder: 'SOV' },
+      { sentence: '中川が金子を引っ張った', question: '引っ張ったのは？', options: ['中川', '金子'], answer: '中川', wordOrder: 'SOV' }
     ];
 
-    const TEST_C_SET2 = [
-      { sentence: '高橋を伊藤が笑わせた', question: '笑わせたのは？', options: ['高橋', '伊藤'], answer: '伊藤' },
-      { sentence: '渡辺を吉田が見送った', question: '見送られたのは？', options: ['渡辺', '吉田'], answer: '渡辺' },
-      { sentence: '加藤を松本が探していた', question: '探していたのは？', options: ['加藤', '松本'], answer: '松本' },
-      { sentence: '井上を木村が助けた', question: '助けられたのは？', options: ['井上', '木村'], answer: '井上' },
-      { sentence: '黒い船を白い船が追い抜いた', question: '追い抜いたのは？', options: ['黒い船', '白い船'], answer: '白い船' },
-      { sentence: '東軍を西軍が押し返した', question: '押し返されたのは？', options: ['東軍', '西軍'], answer: '東軍' },
-      { sentence: 'キツネをタヌキが大きな声で呼んだ', question: '呼んだのは？', options: ['キツネ', 'タヌキ'], answer: 'タヌキ' },
-      { sentence: 'クマをシカが森で驚かせた', question: '驚かされたのは？', options: ['クマ', 'シカ'], answer: 'クマ' }
+    const TEST_C_OSV_POOL = [
+      { sentence: '上田を杉山が探し出した', question: '探し出したのは？', options: ['上田', '杉山'], answer: '杉山', wordOrder: 'OSV' },
+      { sentence: '竹内を平野が連れ戻した', question: '連れ戻したのは？', options: ['竹内', '平野'], answer: '平野', wordOrder: 'OSV' },
+      { sentence: '河野を高木が受け止めた', question: '受け止めたのは？', options: ['河野', '高木'], answer: '高木', wordOrder: 'OSV' },
+      { sentence: '内田を宮崎が押し返した', question: '押し返したのは？', options: ['内田', '宮崎'], answer: '宮崎', wordOrder: 'OSV' },
+      { sentence: '横山を安藤が引き離した', question: '引き離したのは？', options: ['横山', '安藤'], answer: '安藤', wordOrder: 'OSV' },
+      { sentence: '大野を武田が追い返した', question: '追い返したのは？', options: ['大野', '武田'], answer: '武田', wordOrder: 'OSV' },
+      { sentence: '村田を桜井が取材した', question: '取材したのは？', options: ['村田', '桜井'], answer: '桜井', wordOrder: 'OSV' },
+      { sentence: '酒井を丸山が指導した', question: '指導したのは？', options: ['酒井', '丸山'], answer: '丸山', wordOrder: 'OSV' },
+      { sentence: '新井を谷口が評価した', question: '評価したのは？', options: ['新井', '谷口'], answer: '谷口', wordOrder: 'OSV' },
+      { sentence: '野口を松井が指名した', question: '指名したのは？', options: ['野口', '松井'], answer: '松井', wordOrder: 'OSV' },
+      { sentence: '大塚を柴田が祝福した', question: '祝福したのは？', options: ['大塚', '柴田'], answer: '柴田', wordOrder: 'OSV' },
+      { sentence: '菊田を菅原が歓迎した', question: '歓迎したのは？', options: ['菊田', '菅原'], answer: '菅原', wordOrder: 'OSV' },
+      { sentence: '今井を高田が救助した', question: '救助したのは？', options: ['今井', '高田'], answer: '高田', wordOrder: 'OSV' },
+      { sentence: '工藤を土屋が診察した', question: '診察したのは？', options: ['工藤', '土屋'], answer: '土屋', wordOrder: 'OSV' },
+      { sentence: '平田を佐野が推薦した', question: '推薦したのは？', options: ['平田', '佐野'], answer: '佐野', wordOrder: 'OSV' },
+      { sentence: '星野を荒木が呼び出した', question: '呼び出したのは？', options: ['星野', '荒木'], answer: '荒木', wordOrder: 'OSV' }
     ];
 
     const SURVEY_PART_A_ITEMS = [
@@ -666,7 +739,7 @@
         ua: navigator.userAgent.slice(0, 80)
       },
       currentScreen: 'home',
-      currentTask: null, // 'A' | 'B' | 'C1' | 'C2'
+      currentTask: null, // 'A' | 'B' | 'C1' | 'C2' | 'C3' | 'C4'
       isPractice: false,
       trialIndex: 0,
       trials: [],
@@ -676,7 +749,8 @@
       awaitingResponse: false,
 
       // Test C specific
-      testCOrder: ['AS', 'TAP'], // randomized per run
+      testCOrder: ['AS', 'TAP', 'TAP', 'AS'], // ABBA randomized per run
+      testCBlocks: [],
       metronomeIntervalId: null,
       metronomeBeat: 0,
       beepEnabled: true,
@@ -740,11 +814,18 @@
       el._tid = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
+    function toggleModal(open) {
+      $('science-modal').classList.toggle('hidden', !open);
+    }
+
     function showScreen(name) {
       ['home', 'instruction', 'trial', 'testc', 'survey', 'results', 'shared'].forEach(s => {
         $('screen-' + s).classList.toggle('hidden', s !== name);
       });
       state.currentScreen = name;
+      const inTest = name === 'trial' || name === 'testc';
+      $('btn-science-modal').classList.toggle('hidden', inTest);
+      if (inTest) toggleModal(false);
       $('global-progress-wrap').classList.toggle('hidden', name === 'home' || name === 'results' || name === 'shared');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -813,6 +894,8 @@
         clearInterval(state.metronomeIntervalId);
         state.metronomeIntervalId = null;
       }
+      const dot = $('metronome-dot');
+      if (dot) dot.classList.remove('active');
     }
 
     function clearTrialTimers() {
@@ -837,45 +920,64 @@
     // =========================================================================
     // 4. SESSION FLOW & INSTRUCTIONS
     // =========================================================================
+    function allocateTestCBlocks(mode) {
+      const perOrder = mode === 'full' ? 2 : 1;
+      const sovPool = shuffle(TEST_C_SOV_POOL);
+      const osvPool = shuffle(TEST_C_OSV_POOL);
+      const blocks = [];
+      for (let b = 0; b < 4; b++) {
+        const items = [
+          ...sovPool.slice(b * perOrder, (b + 1) * perOrder),
+          ...osvPool.slice(b * perOrder, (b + 1) * perOrder)
+        ];
+        blocks.push(shuffle(items).map(item => ({
+          ...item,
+          options: shuffle(item.options)
+        })));
+      }
+      return blocks;
+    }
+
     function startSession(mode) {
       state.mode = mode;
       state.nickname = ($('input-nickname').value || '').trim() || 'ゲスト';
       state.results = { A: [], B: [], C_AS: [], C_TAP: [] };
       state.survey = null;
       state.summary = null;
-      state.testCOrder = Math.random() < 0.5 ? ['AS', 'TAP'] : ['TAP', 'AS'];
+      state.testCOrder = Math.random() < 0.5 ? ['AS', 'TAP', 'TAP', 'AS'] : ['TAP', 'AS', 'AS', 'TAP'];
+      state.testCBlocks = allocateTestCBlocks(mode);
       showInstruction('A');
     }
 
     function buildTestATrials() {
-      if (state.mode === 'full') {
-        return shuffle(TEST_A_POOL);
-      }
-      // Quick: 2 from each error cond (8) + 8 OK = 16
+      const nErr = state.mode === 'full' ? 4 : 2;
+      const nOk = state.mode === 'full' ? 16 : 8;
       const pick = (c, n) => shuffle(TEST_A_POOL.filter(x => x.cond === c)).slice(0, n);
       return shuffle([
-        ...pick('HS', 2), ...pick('HD', 2), ...pick('NS', 2), ...pick('UD', 2), ...pick('OK', 8)
+        ...pick('HS', nErr), ...pick('HD', nErr), ...pick('NS', nErr), ...pick('UD', nErr), ...pick('OK', nOk)
       ]);
     }
 
     function buildTestBTrials() {
-      if (state.mode === 'full') {
-        return shuffle(TEST_B_POOL);
-      }
-      const yes = shuffle(TEST_B_POOL.filter(x => x.hasTarget)).slice(0, 6);
-      const no = shuffle(TEST_B_POOL.filter(x => !x.hasTarget)).slice(0, 6);
-      return shuffle([...yes, ...no]);
+      const nSub = state.mode === 'full' ? 6 : 3;
+      const nNo = state.mode === 'full' ? 12 : 6;
+      const yesN = shuffle(TEST_B_POOL.filter(x => x.hasTarget && x.reading.includes('ん'))).slice(0, nSub);
+      const yesTsu = shuffle(TEST_B_POOL.filter(x => x.hasTarget && x.reading.includes('っ'))).slice(0, nSub);
+      const no = shuffle(TEST_B_POOL.filter(x => !x.hasTarget)).slice(0, nNo);
+      return shuffle([...yesN, ...yesTsu, ...no]);
     }
 
     function buildTestCTrials(blockIdx) {
-      const base = blockIdx === 0 ? TEST_C_SET1 : TEST_C_SET2;
-      let picked = base;
-      if (state.mode !== 'full') {
-        const firstAns = base.filter(x => x.answer === x.options[0]);
-        const secondAns = base.filter(x => x.answer === x.options[1]);
-        picked = [...shuffle(firstAns).slice(0, 2), ...shuffle(secondAns).slice(0, 2)];
+      if (state.testCBlocks && state.testCBlocks[blockIdx]) {
+        return state.testCBlocks[blockIdx].map(item => ({
+          ...item,
+          options: shuffle(item.options)
+        }));
       }
-      return shuffle(picked).map(item => ({
+      const perOrder = state.mode === 'full' ? 2 : 1;
+      const sov = shuffle(TEST_C_SOV_POOL).slice(blockIdx * perOrder, (blockIdx + 1) * perOrder);
+      const osv = shuffle(TEST_C_OSV_POOL).slice(blockIdx * perOrder, (blockIdx + 1) * perOrder);
+      return shuffle([...sov, ...osv]).map(item => ({
         ...item,
         options: shuffle(item.options)
       }));
@@ -896,16 +998,28 @@
       extra.classList.add('hidden');
       extra.innerHTML = '';
 
+      const btnPractice = $('btn-start-practice');
+      const btnSkip = $('btn-skip-practice');
+      const isRepeatBlock = taskCode === 'C3' || taskCode === 'C4';
+      btnPractice.classList.toggle('hidden', isRepeatBlock);
+      if (isRepeatBlock) {
+        btnSkip.textContent = '本番をはじめる';
+        btnSkip.className = 'flex-1 py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-sm transition';
+      } else {
+        btnSkip.textContent = '練習をスキップして本番へ';
+        btnSkip.className = 'sm:w-auto py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition';
+      }
+
       if (taskCode === 'A') {
         updateGlobalProgress(5);
         badge.textContent = 'TEST A（全3テスト中 1つ目）';
         step.textContent = 'ステップ 1 / 4';
         title.textContent = '短文の高速・誤字チェック';
-        desc.textContent = `短い日本語の文が次々と表示されます。制限時間（4.0秒）以内に「誤字・変換ミスがない正しい文（○）」か「誤字がある文（×）」かを、できるだけ速く正確に判定してください（本番 ${state.mode === 'full' ? 32 : 16}問）。`;
+        desc.textContent = `短い日本語の文が次々と表示されます。制限時間（3.0秒）以内に「誤字・変換ミスがない正しい文（○）」か「誤字がある文（×）」かを、できるだけ速く正確に判定してください（本番 ${state.mode === 'full' ? 32 : 16}問）。`;
         ex.innerHTML = `
           <div class="font-bold text-slate-700 text-xs">判定の例：</div>
-          <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「窓から涼しい風が入ってきた」</span><span class="font-bold text-emerald-600">→ ○ 正しい [J]</span></div>
-          <div class="flex items-center justify-between py-1"><span>「窓から涼しい<u class="decoration-rose-400">風邪</u>が入ってきた」</span><span class="font-bold text-rose-600">→ × 誤字あり [F]</span></div>
+          <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「窓から涼しい風が入ってきた」</span><span class="font-bold text-emerald-600">→ ○ 正しい [←]</span></div>
+          <div class="flex items-center justify-between py-1"><span>「窓から涼しい<u class="decoration-rose-400">風邪</u>が入ってきた」</span><span class="font-bold text-rose-600">→ × 誤字あり [→]</span></div>
           <p class="text-xs text-slate-500 pt-1">※ 声に出したり唇を動かしたりせず、普段通りの黙読で答えてください。</p>
         `;
       } else if (taskCode === 'B') {
@@ -913,37 +1027,55 @@
         badge.textContent = 'TEST B（全3テスト中 2つ目）';
         step.textContent = 'ステップ 2 / 4';
         title.textContent = '漢字の読みサウンド判定';
-        desc.textContent = `漢字2文字の熟語が表示されます。その読み方の中に「ん」または「っ（小さいツ）」が含まれるかどうかを、制限時間（3.0秒）以内に判定してください（本番 ${state.mode === 'full' ? 24 : 12}問）。`;
+        desc.textContent = `漢字2文字の熟語が表示されます。その読み方の中に「ん」または「っ（小さいツ）」が含まれるかどうかを、制限時間（1.8秒）以内に判定してください（本番 ${state.mode === 'full' ? 24 : 12}問）。`;
         ex.innerHTML = `
           <div class="font-bold text-slate-700 text-xs">判定の例：</div>
-          <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「本棚（ほ<strong>ん</strong>だな）」「日記（に<strong>っ</strong>き）」</span><span class="font-bold text-emerald-600">→ ○ 含む [J]</span></div>
-          <div class="flex items-center justify-between py-1"><span>「野菜（やさい）」「花火（はなび）」</span><span class="font-bold text-rose-600">→ × 含まない [F]</span></div>
+          <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「本棚（ほ<strong>ん</strong>だな）」「日記（に<strong>っ</strong>き）」</span><span class="font-bold text-emerald-600">→ ○ 含む [←]</span></div>
+          <div class="flex items-center justify-between py-1"><span>「野菜（やさい）」「花火（はなび）」</span><span class="font-bold text-rose-600">→ × 含まない [→]</span></div>
           <p class="text-xs text-slate-500 pt-1">※ ここでも声や口は動かさず、頭の中だけで判定してください。</p>
         `;
-      } else if (taskCode === 'C1' || taskCode === 'C2') {
-        const isFirst = taskCode === 'C1';
-        const condType = state.testCOrder[isFirst ? 0 : 1];
-        updateGlobalProgress(isFirst ? 62 : 76);
-        badge.textContent = `TEST C — パート${isFirst ? '1 / 2' : '2 / 2'}`;
+      } else if (['C1', 'C2', 'C3', 'C4'].includes(taskCode)) {
+        const blockIdx = ['C1', 'C2', 'C3', 'C4'].indexOf(taskCode);
+        const condType = state.testCOrder[blockIdx];
+        const progressMap = { C1: 60, C2: 68, C3: 76, C4: 84 };
+        const nTrials = state.mode === 'full' ? 4 : 2;
+        const isFirstRunOfCond = blockIdx < 2;
+        const isSameAsPrev = blockIdx > 0 && state.testCOrder[blockIdx] === state.testCOrder[blockIdx - 1];
+        const introPrefix = blockIdx === 0 ? '' : (isSameAsPrev ? '引き続き同じ条件で、' : '今度は');
+        updateGlobalProgress(progressMap[taskCode]);
+        badge.textContent = `TEST C — ブロック ${blockIdx + 1} / 4`;
         step.textContent = 'ステップ 3 / 4';
 
         if (condType === 'AS') {
           title.textContent = '「1・2・3・4」と唱えながら短文理解';
-          desc.textContent = `${isFirst ? '' : '今度は'}画面のメトロノーム（120 BPM）に合わせて、声に出して「1・2・3・4…」と一定ペースで唱え続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${state.mode === 'full' ? 8 : 4}問・自己ペース）。`;
+          desc.textContent = `${introPrefix}画面のメトロノーム（120 BPM）に合わせて、声に出して「1・2・3・4…」と一定ペースで唱え続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース）。`;
           ex.innerHTML = `
             <div class="font-bold text-indigo-700 text-xs">重要ルール（構音抑制）：</div>
-            <p class="text-xs text-slate-600">文を読んでいる途中で<strong>発声が止まらないように</strong>、小さい声で構わないのでリズム通り「1・2・3・4」を唱え続けてください。読む速さと正確さの両方を測ります。</p>
-            <div class="text-xs text-slate-500 pt-1">例：「白い犬を黒い犬が追いかけた」→ 読めたら進む → 質問「追いかけたのは？」→ <strong>黒い犬</strong></div>
+            <p class="text-xs text-slate-600">文を読んでいる途中で<strong>発声が止まらないように</strong>、小さい声で構わないのでリズム通り「1・2・3・4」を唱え続けてください。<strong>質問が出たら手と声を止めて答えてください。</strong></p>
+            <div class="text-xs text-slate-500 pt-1">例：「岡田が原田を追いかけた」→ 読めたら進む → 質問「追いかけたのは？」→ <strong>岡田</strong></div>
           `;
         } else {
           title.textContent = '指をトントン叩きながら短文理解';
-          desc.textContent = `${isFirst ? '' : '今度は'}口を閉じたまま、画面のメトロノーム（120 BPM）に合わせて空いている指で机（または太もも）をトントンと叩き続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${state.mode === 'full' ? 8 : 4}問・自己ペース）。`;
+          desc.textContent = `${introPrefix}口を閉じたまま、画面のメトロノーム（120 BPM）に合わせて空いている指で机（または太もも）をトントンと叩き続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース）。`;
           ex.innerHTML = `
             <div class="font-bold text-indigo-700 text-xs">重要ルール（対照条件）：</div>
-            <p class="text-xs text-slate-600">声は出さず、リズムに合わせて指だけトントンと動かし続けてください。読む速さと正確さの両方を測ります。</p>
-            <div class="text-xs text-slate-500 pt-1">例：「赤い船を青い船が追い越した」→ 読めたら進む → 質問「追い越されたのは？」→ <strong>赤い船</strong></div>
+            <p class="text-xs text-slate-600">声は出さず、リズムに合わせて指だけトントンと動かし続けてください。<strong>質問が出たら手と声を止めて答えてください。</strong></p>
+            <div class="text-xs text-slate-500 pt-1">例：「藤本を西田が追い越した」→ 読めたら進む → 質問「追い越したのは？」→ <strong>西田</strong></div>
           `;
         }
+      }
+    }
+
+    function setTestCBanner(condType, isQuestion) {
+      if (isQuestion) {
+        $('testc-dual-title').textContent = '手と声を止めて回答してください';
+        $('testc-dual-sub').textContent = '質問に答えると次の文でリズムを再開します';
+      } else if (condType === 'AS') {
+        $('testc-dual-title').textContent = '声に出して「1・2・3・4」を唱え続ける';
+        $('testc-dual-sub').textContent = '120 BPM のリズムを止めずに文を読んでください';
+      } else {
+        $('testc-dual-title').textContent = '口を閉じて、指で机をトントン叩き続ける';
+        $('testc-dual-sub').textContent = '120 BPM のリズムを止めずに文を読んでください';
       }
     }
 
@@ -953,31 +1085,23 @@
 
       if (state.currentTask === 'A') {
         state.trials = isPractice ? TEST_A_PRACTICE.slice() : buildTestATrials();
-        $('btn-resp-left-label').textContent = '× 誤字あり';
-        $('btn-resp-right-label').textContent = '○ 正しい';
-        $('trial-prompt-hint').textContent = '誤字・変換ミスがないか素早く判定してください（制限 4.0秒）';
+        $('btn-resp-left-label').textContent = '○ 正しい';
+        $('btn-resp-right-label').textContent = '× 誤字あり';
+        $('trial-prompt-hint').textContent = '誤字・変換ミスがないか素早く判定してください（制限 3.0秒）';
         showScreen('trial');
         runNextTrialAB();
       } else if (state.currentTask === 'B') {
         state.trials = isPractice ? TEST_B_PRACTICE.slice() : buildTestBTrials();
-        $('btn-resp-left-label').textContent = '× 含まない';
-        $('btn-resp-right-label').textContent = '○ 「ん/っ」含む';
-        $('trial-prompt-hint').textContent = 'この漢字の読みに「ん」または「っ」が含まれますか？（制限 3.0秒）';
+        $('btn-resp-left-label').textContent = '○ 「ん/っ」含む';
+        $('btn-resp-right-label').textContent = '× 含まない';
+        $('trial-prompt-hint').textContent = 'この漢字の読みに「ん」または「っ」が含まれますか？（制限 1.8秒）';
         showScreen('trial');
         runNextTrialAB();
-      } else if (state.currentTask === 'C1' || state.currentTask === 'C2') {
-        const blockIdx = state.currentTask === 'C1' ? 0 : 1;
+      } else if (['C1', 'C2', 'C3', 'C4'].includes(state.currentTask)) {
+        const blockIdx = ['C1', 'C2', 'C3', 'C4'].indexOf(state.currentTask);
         state.trials = isPractice ? TEST_C_PRACTICE.slice() : buildTestCTrials(blockIdx);
-        const condType = state.testCOrder[blockIdx];
-        if (condType === 'AS') {
-          $('testc-dual-title').textContent = '声に出して「1・2・3・4」を唱え続ける';
-          $('testc-dual-sub').textContent = '120 BPM のリズムを止めずに文を読んでください';
-        } else {
-          $('testc-dual-title').textContent = '口を閉じて、指で机をトントン叩き続ける';
-          $('testc-dual-sub').textContent = '120 BPM のリズムを止めずに文を読んでください';
-        }
+        setTestCBanner(state.testCOrder[blockIdx], false);
         showScreen('testc');
-        startMetronome();
         runNextTrialC();
       }
     }
@@ -985,25 +1109,33 @@
     // =========================================================================
     // 5. TEST A & B ENGINE
     // =========================================================================
+    function resetTimerBar(taskCode) {
+      const bar = $('trial-timer-bar');
+      const baseClass = taskCode === 'B' ? 'bg-amber-500' : 'bg-indigo-500';
+      bar.classList.remove('bg-indigo-500', 'bg-amber-500', 'bg-rose-500');
+      bar.classList.add(baseClass);
+      bar.style.width = '100%';
+    }
+
     function runNextTrialAB() {
       clearTrialTimers();
+      resetTimerBar(state.currentTask);
       if (state.trialIndex >= state.trials.length) {
         finishCurrentPhase();
         return;
       }
 
       const item = state.trials[state.trialIndex];
-      const limitMs = state.currentTask === 'A' ? 4000 : 3000;
+      const limitMs = state.currentTask === 'A' ? 3000 : 1800;
       const prefix = state.isPractice ? '練習' : '本番';
       $('trial-phase-label').textContent = `TEST ${state.currentTask}（${prefix}）`;
       $('trial-counter').textContent = `${state.trialIndex + 1} / ${state.trials.length}`;
       $('trial-feedback').classList.add('hidden');
-      $('trial-timer-bar').style.width = '100%';
       $('trial-stimulus').textContent = '＋';
       $('trial-stimulus').className = 'text-3xl font-bold text-slate-300';
       state.awaitingResponse = false;
 
-      // Fixation 400ms -> Stimulus via requestAnimationFrame
+      // Fixation 420ms -> Stimulus via requestAnimationFrame
       state.trialTimeoutId = setTimeout(() => {
         requestAnimationFrame(() => {
           $('trial-stimulus').textContent = state.currentTask === 'A' ? item.text : item.word;
@@ -1014,11 +1146,16 @@
           state.awaitingResponse = true;
 
           // Smooth timer bar
+          const bar = $('trial-timer-bar');
           const tickBar = (now) => {
             if (!state.awaitingResponse) return;
             const elapsed = now - state.trialStartTime;
             const remainPct = Math.max(0, 100 - (elapsed / limitMs) * 100);
-            $('trial-timer-bar').style.width = `${remainPct}%`;
+            bar.style.width = `${remainPct}%`;
+            if (remainPct < 35) {
+              bar.classList.remove('bg-indigo-500', 'bg-amber-500');
+              bar.classList.add('bg-rose-500');
+            }
             if (elapsed < limitMs) {
               state.rafTimerId = requestAnimationFrame(tickBar);
             } else {
@@ -1035,7 +1172,7 @@
       state.awaitingResponse = false;
       clearTrialTimers();
 
-      const rt = isTimeout ? (state.currentTask === 'A' ? 4000 : 3000) : Math.round(performance.now() - state.trialStartTime);
+      const rt = isTimeout ? (state.currentTask === 'A' ? 3000 : 1800) : Math.round(performance.now() - state.trialStartTime);
       const item = state.trials[state.trialIndex];
       const expectedYes = state.currentTask === 'A' ? item.isCorrect : item.hasTarget;
       const correct = !isTimeout && (userSaysYes === expectedYes);
@@ -1101,10 +1238,13 @@
       }
 
       const item = state.trials[state.trialIndex];
-      const blockIdx = state.currentTask === 'C1' ? 0 : 1;
+      const blockIdx = ['C1', 'C2', 'C3', 'C4'].indexOf(state.currentTask);
       const condType = state.testCOrder[blockIdx];
       const condLabel = condType === 'AS' ? '声出し「1・2・3・4」' : '指タッピング';
       const prefix = state.isPractice ? '練習' : '本番';
+
+      setTestCBanner(condType, false);
+      startMetronome();
 
       $('testc-phase-label').textContent = `TEST C：${condLabel}（${prefix}）`;
       $('testc-counter').textContent = `${state.trialIndex + 1} / ${state.trials.length}`;
@@ -1118,7 +1258,7 @@
       state.testCReadTimeout = false;
       state.awaitingResponse = false;
 
-      // 450ms fixation -> self-paced sentence reading (12s safety cap)
+      // 1000ms fixation (2 beats at 120 BPM) -> self-paced sentence reading (12s safety cap)
       state.testCPhaseTimerId = setTimeout(() => {
         requestAnimationFrame(() => {
           $('testc-stage-badge').textContent = 'リズムを止めずに読み、理解できたら「読めた」を押してください';
@@ -1133,7 +1273,7 @@
             if (state.testCPhase === 'sentence') advanceTestCToQuestion(true);
           }, 12000);
         });
-      }, 450);
+      }, 1000);
     }
 
     function advanceTestCToQuestion(isReadTimeout = false) {
@@ -1141,15 +1281,18 @@
       state.testCPhase = 'transition';
       state.awaitingResponse = false;
       clearTrialTimers();
+      stopMetronome();
       state.testCReadTimeout = Boolean(isReadTimeout);
       state.testCReadRT = state.testCReadTimeout
         ? 12000
         : Math.max(0, Math.round(performance.now() - state.testCReadStartTime));
       const item = state.trials[state.trialIndex];
+      const blockIdx = ['C1', 'C2', 'C3', 'C4'].indexOf(state.currentTask);
+      setTestCBanner(state.testCOrder[blockIdx], true);
 
       requestAnimationFrame(() => {
         $('testc-read-done-wrap').classList.add('hidden');
-        $('testc-stage-badge').textContent = '質問に答えてください（まもなく選択可）';
+        $('testc-stage-badge').textContent = '手と声を止めて、質問に答えてください（まもなく選択可）';
         $('testc-sentence').textContent = '';
         $('testc-question').textContent = item.question;
         $('testc-question').classList.remove('hidden');
@@ -1162,7 +1305,7 @@
         state.testCInputLockTimerId = setTimeout(() => {
           state.testCInputLockTimerId = null;
           if (state.currentScreen !== 'testc' || state.testCPhase !== 'transition') return;
-          $('testc-stage-badge').textContent = '質問に答えてください';
+          $('testc-stage-badge').textContent = '手と声を止めて、質問に答えてください';
           $('testc-choices').classList.remove('opacity-40', 'pointer-events-none');
           state.testCPhase = 'question';
           state.trialStartTime = performance.now();
@@ -1182,12 +1325,14 @@
       const correct = chosen === item.answer;
 
       if (!state.isPractice) {
-        const blockIdx = state.currentTask === 'C1' ? 0 : 1;
+        const blockIdx = ['C1', 'C2', 'C3', 'C4'].indexOf(state.currentTask);
         const condType = state.testCOrder[blockIdx];
         const bucket = condType === 'AS' ? state.results.C_AS : state.results.C_TAP;
         bucket.push({
           sentence: item.sentence,
           question: item.question,
+          wordOrder: item.wordOrder,
+          block: blockIdx + 1,
           chosen,
           answer: item.answer,
           correct,
@@ -1218,6 +1363,10 @@
       } else if (state.currentTask === 'C1') {
         showInstruction('C2');
       } else if (state.currentTask === 'C2') {
+        showInstruction('C3');
+      } else if (state.currentTask === 'C3') {
+        showInstruction('C4');
+      } else if (state.currentTask === 'C4') {
         renderSurvey();
       }
     }
@@ -1402,6 +1551,21 @@
       renderQuadrantChart(friend.subjScore, friend.objScore, 'shared-quadrant-chart', friend.nickname);
     }
 
+    function buildTrialsPayload() {
+      const a = state.summary && state.summary.testA ? state.summary.testA : {};
+      const b = state.summary && state.summary.testB ? state.summary.testB : {};
+      return {
+        ...state.results,
+        meta: {
+          appVersion: 'v7',
+          mode: state.mode,
+          testCOrder: state.testCOrder,
+          aOkMedRT: a.okMedRT || 0,
+          bRelRatio: typeof b.bRelRatio === 'number' ? Number(b.bRelRatio.toFixed(3)) : 1
+        }
+      };
+    }
+
     function computeAndRenderResults() {
       // --- Test A ---
       const resA = state.results.A;
@@ -1423,18 +1587,22 @@
       const homophoneEffect = safeFinite(((hsMiss - nsMiss) + (hdMiss - udMiss)) / 2);
       const aValidRTs = resA.filter(x => x.correct && !x.timeout && x.rt >= 200).map(x => x.rt);
       const aMedRT = Math.round(median(aValidRTs));
+      const aOkMedRT = Math.round(median(resA.filter(x => x.cond === 'OK' && x.correct && !x.timeout && x.rt >= 200).map(x => x.rt)));
 
-      // --- Test B ---
+      // --- Test B (personal baseline relative RT) ---
       const resB = state.results.B;
       const bAcc = resB.length ? (resB.filter(x => x.correct).length / resB.length) * 100 : 0;
       const bValidRTs = resB.filter(x => x.correct && !x.timeout && x.rt >= 200).map(x => x.rt);
       const bMedRT = Math.round(median(bValidRTs));
+      const baseRT = aOkMedRT > 0 ? aOkMedRT : aMedRT;
+      const bIES = bMedRT > 0 ? bMedRT / Math.max(bAcc / 100, 0.25) : 0;
+      const bRelRatio = (bMedRT === 0 && resB.length > 0)
+        ? 1.15
+        : ((baseRT > 0 && bIES > 0) ? safeFinite(bIES / baseRT, 1.0) : 1.0);
 
-      // --- Test C (readRT + qRT + IES composite cost) ---
+      // --- Test C (readRT + qRT + IES composite cost, OSV-weighted when available) ---
       const resAS = state.results.C_AS;
       const resTAP = state.results.C_TAP;
-      const asAcc = resAS.length ? (resAS.filter(x => x.correct).length / resAS.length) * 100 : 0;
-      const tapAcc = resTAP.length ? (resTAP.filter(x => x.correct).length / resTAP.length) * 100 : 0;
       const getValidReadRTs = (arr) => {
         const clean = arr.filter(x => typeof x.readRT === 'number' && Number.isFinite(x.readRT) && x.readRT >= 200 && !x.readTimeout).map(x => x.readRT);
         if (clean.length) return clean;
@@ -1445,17 +1613,34 @@
         if (corr.length) return corr;
         return arr.filter(x => typeof x.rt === 'number' && Number.isFinite(x.rt) && x.rt >= 150).map(x => x.rt);
       };
-      const asRT = Math.round(median(getValidReadRTs(resAS)));
-      const tapRT = Math.round(median(getValidReadRTs(resTAP)));
-      const asQRT = Math.round(median(getValidQRTs(resAS)));
-      const tapQRT = Math.round(median(getValidQRTs(resTAP)));
-      const accDrop = safeFinite(tapAcc - asAcc); // positive = AS hurt accuracy more than tapping
-      const readDelayPct = tapRT > 0 ? safeFinite(((asRT - tapRT) / tapRT) * 100) : 0;
-      const qRTDelayPct = tapQRT > 0 ? safeFinite(((asQRT - tapQRT) / tapQRT) * 100) : 0;
-      const tapIES = tapQRT > 0 ? tapQRT / Math.max(tapAcc / 100, 0.25) : 0;
-      const asIES = asQRT > 0 ? asQRT / Math.max(asAcc / 100, 0.25) : 0;
-      const iesDelayPct = tapIES > 0 ? safeFinite(((asIES - tapIES) / tapIES) * 100) : 0;
-      const rtDelayPct = safeFinite(clamp(iesDelayPct, -40, 120) * 0.65 + clamp(readDelayPct, -40, 100) * 0.35);
+      const computeTestCCost = (arrAS, arrTAP) => {
+        const cAsAcc = arrAS.length ? (arrAS.filter(x => x.correct).length / arrAS.length) * 100 : 0;
+        const cTapAcc = arrTAP.length ? (arrTAP.filter(x => x.correct).length / arrTAP.length) * 100 : 0;
+        const cAsRT = Math.round(median(getValidReadRTs(arrAS)));
+        const cTapRT = Math.round(median(getValidReadRTs(arrTAP)));
+        const cAsQRT = Math.round(median(getValidQRTs(arrAS)));
+        const cTapQRT = Math.round(median(getValidQRTs(arrTAP)));
+        const cAccDrop = safeFinite(cTapAcc - cAsAcc); // positive = AS hurt accuracy more than tapping
+        const cReadDelayPct = cTapRT > 0 ? safeFinite(((cAsRT - cTapRT) / cTapRT) * 100) : 0;
+        const cQRTDelayPct = cTapQRT > 0 ? safeFinite(((cAsQRT - cTapQRT) / cTapQRT) * 100) : 0;
+        const cTapIES = cTapQRT > 0 ? cTapQRT / Math.max(cTapAcc / 100, 0.50) : 0;
+        const cAsIES = cAsQRT > 0 ? cAsQRT / Math.max(cAsAcc / 100, 0.50) : 0;
+        const cIesDelayPct = cTapIES > 0 ? safeFinite(((cAsIES - cTapIES) / cTapIES) * 100) : 0;
+        const cost = safeFinite(clamp(cIesDelayPct, -40, 120) * 0.65 + clamp(cReadDelayPct, -40, 100) * 0.35);
+        return {
+          asAcc: cAsAcc, tapAcc: cTapAcc, accDrop: cAccDrop,
+          asRT: cAsRT, tapRT: cTapRT, asQRT: cAsQRT, tapQRT: cTapQRT,
+          readDelayPct: cReadDelayPct, qRTDelayPct: cQRTDelayPct, iesDelayPct: cIesDelayPct,
+          cost
+        };
+      };
+      const allC = computeTestCCost(resAS, resTAP);
+      const { asAcc, tapAcc, accDrop, asRT, tapRT, asQRT, tapQRT, readDelayPct, qRTDelayPct, iesDelayPct } = allC;
+      const asOSV = resAS.filter(x => x.wordOrder === 'OSV');
+      const tapOSV = resTAP.filter(x => x.wordOrder === 'OSV');
+      const rtDelayPct = (asOSV.length >= 2 && tapOSV.length >= 2)
+        ? safeFinite(computeTestCCost(asOSV, tapOSV).cost * 0.70 + allC.cost * 0.30)
+        : allC.cost;
 
       // --- Subjective Inner Voice Score (0-100) ---
       // q1 (IRV, weight 1.5), q2 (dialogic, 1.0), q3_rev (8 - q3, 0.7), q4 (auditory, 0.8)
@@ -1467,8 +1652,8 @@
       // --- Objective Phonological Dependence Index (0-100) ---
       // Component A (0-100, weight 40%): Homophone effect (0pt -> 25, +40pt -> 100)
       const compA = clamp(25 + homophoneEffect * 1.875, 0, 100);
-      // Component B (0-100, weight 15%): Kanji->Phonology accuracy (50% -> 0, 100% -> 90)
-      const compB = clamp((bAcc - 50) * 1.8, 0, 100);
+      // Component B (0-100, weight 15%): Relative Kanji->Phonology speed vs personal TEST A OK baseline
+      const compB = clamp(((1.15 - bRelRatio) / 0.70) * 100, 0, 100);
       // Component C (0-100, weight 45%): Composite IES (qRT + acc) & readRT delay (0% -> 30, +56% -> 100)
       const compC = clamp(30 + rtDelayPct * 1.25, 0, 100);
       const objScore = Math.round(clamp(compA * 0.40 + compB * 0.15 + compC * 0.45, 0, 100));
@@ -1487,8 +1672,8 @@
         typeTitle,
         typeTagline,
         typeDesc,
-        testA: { okAcc, hsMiss, hdMiss, nsMiss, udMiss, homophoneEffect, medRT: aMedRT },
-        testB: { acc: bAcc, medRT: bMedRT },
+        testA: { okAcc, hsMiss, hdMiss, nsMiss, udMiss, homophoneEffect, medRT: aMedRT, okMedRT: aOkMedRT },
+        testB: { acc: bAcc, medRT: bMedRT, bIES: Math.round(bIES), baseRT, bRelRatio: Number(bRelRatio.toFixed(3)) },
         testC: { asAcc, tapAcc, accDrop, asRT, tapRT, asQRT, tapQRT, readDelayPct, qRTDelayPct, iesDelayPct, rtDelayPct },
         survey: state.survey
       };
@@ -1496,7 +1681,7 @@
       saveHistory(state.summary);
       showScreen('results');
       renderResultsUI();
-      submitResultToCollector({ summary: state.summary, trials: state.results });
+      submitResultToCollector({ summary: state.summary, trials: buildTrialsPayload() });
     }
 
     function renderResultsUI() {
@@ -1531,8 +1716,11 @@
       `;
 
       $('res-b-acc').textContent = `${s.testB.acc.toFixed(1)}%`;
+      const relPct = Math.round((s.testB.bRelRatio || 1) * 100);
+      const baseRtLabel = s.testB.baseRT > 0 ? `${s.testB.baseRT}ms` : '—';
       $('res-b-breakdown').innerHTML = `
-        <div class="flex justify-between"><span>正答RT中央値</span><span class="font-mono font-semibold">${s.testB.medRT} ms</span></div>
+        <div class="flex justify-between"><span>相対スピード（基準比）</span><span class="font-mono font-semibold">${relPct}%</span></div>
+        <div class="flex justify-between"><span>正答RT / 基準（TEST A）</span><span class="font-mono font-semibold">${s.testB.medRT}ms / ${baseRtLabel}</span></div>
         <div class="flex justify-between"><span>他者推測（世間の読み上げ率）</span><span class="font-mono font-semibold">${s.survey.q5}%</span></div>
         <div class="flex justify-between"><span>主な手がかり</span><span class="font-semibold text-right">${s.survey.q8.length ? s.survey.q8.join(' / ') : '未選択'}</span></div>
       `;
@@ -1647,6 +1835,7 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { left: 6, right: 8, top: 6, bottom: 4 } },
           plugins: {
             legend: { display: datasets.length > 1, position: 'top' },
             tooltip: {
@@ -1663,7 +1852,8 @@
             },
             y: {
               min: 0, max: 100,
-              title: { display: true, text: '客観的・音韻依存度（視覚優位 ← → 音韻依存）', font: { size: 11 } },
+              ticks: { padding: 6 },
+              title: { display: true, text: '客観的・音韻依存度（視覚優位 ← → 音韻依存）', font: { size: 11 }, padding: { top: 0, bottom: 8 } },
               grid: { color: '#f1f5f9' }
             }
           }
@@ -1828,7 +2018,7 @@
     }
 
     function exportJSON() {
-      const payload = { summary: state.summary, trials: state.results };
+      const payload = { summary: state.summary, trials: buildTrialsPayload() };
       downloadFile(JSON.stringify(payload, null, 2), `inner_voice_${Date.now()}.json`, 'application/json');
       showToast('JSONを出力しました');
     }
@@ -1851,8 +2041,8 @@
     $('btn-start-practice').addEventListener('click', () => launchTask(true));
     $('btn-skip-practice').addEventListener('click', () => launchTask(false));
 
-    $('btn-resp-left').addEventListener('click', () => handleResponseAB(false));
-    $('btn-resp-right').addEventListener('click', () => handleResponseAB(true));
+    $('btn-resp-left').addEventListener('click', () => handleResponseAB(true));
+    $('btn-resp-right').addEventListener('click', () => handleResponseAB(false));
     $('btn-testc-read-done').addEventListener('click', () => advanceTestCToQuestion(false));
     $('btn-testc-left').addEventListener('click', () => handleResponseC(0));
     $('btn-testc-right').addEventListener('click', () => handleResponseC(1));
@@ -1860,6 +2050,7 @@
     $('btn-toggle-beep').addEventListener('click', () => {
       state.beepEnabled = !state.beepEnabled;
       $('btn-toggle-beep').textContent = `クリック音: ${state.beepEnabled ? 'ON' : 'OFF'}`;
+      $('btn-toggle-beep').blur();
     });
 
     $('survey-form').addEventListener('submit', handleSurveySubmit);
@@ -1880,7 +2071,6 @@
       showToast('履歴を消去しました');
     });
 
-    const toggleModal = (open) => $('science-modal').classList.toggle('hidden', !open);
     $('btn-science-modal').addEventListener('click', () => toggleModal(true));
     $('btn-close-modal').addEventListener('click', () => toggleModal(false));
     $('btn-close-modal-ok').addEventListener('click', () => toggleModal(false));
@@ -1895,22 +2085,22 @@
         return;
       }
       if (state.currentScreen === 'trial' && state.awaitingResponse) {
-        if (e.key === 'f' || e.key === 'F' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          handleResponseAB(false);
-        } else if (e.key === 'j' || e.key === 'J' || e.key === 'ArrowRight') {
+        if (e.key === 'ArrowLeft' || e.key === 'z' || e.key === 'Z' || e.key === 'a' || e.key === 'A') {
           e.preventDefault();
           handleResponseAB(true);
+        } else if (e.key === 'ArrowRight' || e.key === 'x' || e.key === 'X' || e.key === 'd' || e.key === 'D') {
+          e.preventDefault();
+          handleResponseAB(false);
         }
       } else if (state.currentScreen === 'testc' && state.awaitingResponse) {
         if (state.testCPhase === 'sentence' && (e.key === ' ' || e.key === 'Enter')) {
           e.preventDefault();
           advanceTestCToQuestion(false);
         } else if (state.testCPhase === 'question') {
-          if (e.key === 'f' || e.key === 'F' || e.key === 'ArrowLeft') {
+          if (e.key === 'ArrowLeft' || e.key === 'z' || e.key === 'Z' || e.key === 'a' || e.key === 'A') {
             e.preventDefault();
             handleResponseC(0);
-          } else if (e.key === 'j' || e.key === 'J' || e.key === 'ArrowRight') {
+          } else if (e.key === 'ArrowRight' || e.key === 'x' || e.key === 'X' || e.key === 'd' || e.key === 'D') {
             e.preventDefault();
             handleResponseC(1);
           }

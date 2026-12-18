@@ -143,21 +143,21 @@
         <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <div class="text-sm font-bold text-slate-900">1. TEST A（同音トラップ）— 音に騙されやすさをチェック</div>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            たとえば<strong>「駅前の講演で鳩に餌をやる」</strong>（「公園」の誤変換）のように、音だけ合っていて漢字が違う文を <strong>4.0秒以内</strong> に素早く見抜けるかを試します。頭の中で音に変換して読む人（音韻媒介効果）ほど、頭の中の読み上げがスムーズに通ってしまうため「正しい文だ！」と騙されやすくなります。見た目で似た漢字のミスとの差をとることで、純粋な「音の影響」を取り出しています。
+            たとえば<strong>「駅前の講演で鳩に餌をやる」</strong>（「公園」の誤変換）のように、音だけ合っていて漢字が違う文を <strong>3.0秒以内</strong> に素早く見抜けるかを試します。頭の中で音に変換して読む人（音韻媒介効果）ほど、頭の中の読み上げがスムーズに通ってしまうため「正しい文だ！」と騙されやすくなります。見た目で似た漢字のミスとの差をとることで、純粋な「音の影響」を取り出しています。
           </p>
         </div>
 
         <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <div class="text-sm font-bold text-slate-900">2. TEST B（漢字サウンド判定）— 文字から音への変換スピード</div>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            「本棚（ほ<strong>ん</strong>だな）」「日記（に<strong>っ</strong>き）」のように、漢字2文字の読みの中に「ん／っ」が入るかを3.0秒以内に判定します。見た目の形だけでは答えがわからないため、普段から無意識に文字を音へ変換している人ほど速く正確に答えられ、見た目から意味へ直結させる無音派の人は少し詰まりやすい傾向が出ます。
+            「本棚（ほ<strong>ん</strong>だな）」「日記（に<strong>っ</strong>き）」のように、漢字2文字の読みの中に「ん／っ」が入るかを <strong>1.8秒以内</strong> に判定します。見た目の形だけでは答えがわからないため、普段から無意識に文字を音へ変換している人ほど速く正確に答えられ、見た目から意味へ直結させる無音派の人は少し詰まりやすい傾向が出ます。また、TEST A の通常文での反応時間を個人の基準（ベースライン）として<strong>相対スピード評価</strong>を行うため、もともとの操作の速さや端末差の影響を抑えて比較できます。
           </p>
         </div>
 
         <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <div class="text-sm font-bold text-slate-900">3. TEST C（声出し vs 指トントン）— 音声回路を塞いだときの変化</div>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            メトロノームに合わせて声に出して「1・2・3・4…」と唱えながら短文を読む条件と、同じリズムで指をトントン叩きながら読む条件を比べます（心理学では<strong>構音抑制</strong>といいます）。声出しによって脳内の音声回路が塞がれたとき、指トントンと比べて<strong>読解スピード・質問回答スピード（qRT）・正答率</strong>がどれだけ変化するかを見ることで、普段どれだけ脳内音声に頼って文を理解しているかがわかります。
+            メトロノームに合わせて声に出して「1・2・3・4…」と唱えながら短文を読む条件と、同じリズムで指をトントン叩きながら読む条件を <strong>ABBA 4ブロック交互</strong> で行い（順序や慣れ・疲労の偏りを相殺）、比較します（心理学では<strong>構音抑制</strong>といいます）。文は通常語順（SOV）と語順入れ替え（OSV）の短文を<strong>能動質問（「〜したのは？」）</strong>で統一し、<strong>質問が出たら手と声を止めて回答する</strong>方式にしています。声出しによって脳内の音声回路が塞がれたとき、指トントンと比べて<strong>読解スピード・質問回答スピード（qRT）・正答率</strong>がどれだけ変化するかを見ることで、普段どれだけ脳内音声に頼って文を理解しているかがわかります。
           </p>
         </div>
       </div>
@@ -207,6 +207,7 @@
         </summary>
         <ul class="mt-3 space-y-2 list-disc list-inside leading-relaxed text-slate-600">
           <li>浅野倫子・横澤一彦 (2004, 2005)：日本語の文読解における誤字検出と音韻・視覚類似性効果（TEST A の同音トラップ設計の参考）</li>
+          <li>Sakuma, N., Sasanuma, S., Tatsumi, I. F., &amp; Masaki, S. (1998)：日本語漢字単語認知における音韻・形態処理の相互作用（TEST A の同音トラップ設計の参考）</li>
           <li>稲継晃大・日髙昇平 (2022)：構音抑制課題を用いた日本語黙読時の音韻符号化・保持に関する研究（日本認知科学会第39回大会 / JAIST）（TEST C 対照条件の参考）</li>
           <li>Vilhauer, R. P. (2016, 2017)：質問投稿分析における無内言報告（10.6%）および読書中の内的音声体験（80.7% / 19.3%）の頻度と個人差に関する調査</li>
           <li>Nedergaard, J. S. K., &amp; Lupyan, G. (2024)：<em>Not Everybody Has an Inner Voice: Behavioral Consequences of Anendophasia</em>, <em>Psychological Science</em>（TEST B 音韻判断の参考）</li>
