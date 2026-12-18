@@ -863,7 +863,7 @@
         badge.textContent = 'TEST A（全3テスト中 1つ目）';
         step.textContent = 'ステップ 1 / 4';
         title.textContent = '短文の高速・誤字チェック';
-        desc.textContent = `短い日本語の文が次々と表示されます。制限時間（2.5秒）以内に「誤字・変換ミスがない正しい文（○）」か「誤字がある文（×）」かを、できるだけ速く正確に判定してください（本番 ${state.mode === 'full' ? 32 : 16}問）。`;
+        desc.textContent = `短い日本語の文が次々と表示されます。制限時間（4.0秒）以内に「誤字・変換ミスがない正しい文（○）」か「誤字がある文（×）」かを、できるだけ速く正確に判定してください（本番 ${state.mode === 'full' ? 32 : 16}問）。`;
         ex.innerHTML = `
           <div class="font-bold text-slate-700 text-xs">判定の例：</div>
           <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「熱いお茶をゆっくり飲んだ」</span><span class="font-bold text-emerald-600">→ ○ 正しい [J]</span></div>
@@ -917,7 +917,7 @@
         state.trials = isPractice ? TEST_A_PRACTICE.slice() : buildTestATrials();
         $('btn-resp-left-label').textContent = '× 誤字あり';
         $('btn-resp-right-label').textContent = '○ 正しい';
-        $('trial-prompt-hint').textContent = '誤字・変換ミスがないか素早く判定してください（制限 2.5秒）';
+        $('trial-prompt-hint').textContent = '誤字・変換ミスがないか素早く判定してください（制限 4.0秒）';
         showScreen('trial');
         runNextTrialAB();
       } else if (state.currentTask === 'B') {
@@ -955,7 +955,7 @@
       }
 
       const item = state.trials[state.trialIndex];
-      const limitMs = state.currentTask === 'A' ? 2500 : 3000;
+      const limitMs = state.currentTask === 'A' ? 4000 : 3000;
       const prefix = state.isPractice ? '練習' : '本番';
       $('trial-phase-label').textContent = `TEST ${state.currentTask}（${prefix}）`;
       $('trial-counter').textContent = `${state.trialIndex + 1} / ${state.trials.length}`;
@@ -997,7 +997,7 @@
       state.awaitingResponse = false;
       clearTrialTimers();
 
-      const rt = isTimeout ? (state.currentTask === 'A' ? 2500 : 3000) : Math.round(performance.now() - state.trialStartTime);
+      const rt = isTimeout ? (state.currentTask === 'A' ? 4000 : 3000) : Math.round(performance.now() - state.trialStartTime);
       const item = state.trials[state.trialIndex];
       const expectedYes = state.currentTask === 'A' ? item.isCorrect : item.hasTarget;
       const correct = !isTimeout && (userSaysYes === expectedYes);
