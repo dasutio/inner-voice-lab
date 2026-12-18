@@ -97,9 +97,10 @@
         </div>
 
         <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-900 space-y-1">
-          <p class="font-bold">正確に測るための2つのお願い</p>
+          <p class="font-bold">正確に測るための3つのお願い</p>
           <ul class="list-disc list-inside space-y-0.5 text-amber-800">
             <li>TEST A・B中は<strong>声に出したり唇を動かしたりせず</strong>、普段通りに黙読してください。</li>
+            <li>TEST C では<strong>小さな声出しとクリック音</strong>（画面上でOFF可能）を使います。</li>
             <li>PCはキーボード（<kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">←</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">→</kbd> または <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">Z</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono text-xs">X</kbd>）、スマホは画面下のボタンで操作できます。</li>
           </ul>
         </div>
@@ -108,6 +109,7 @@
           <div>
             <label for="input-nickname" class="block text-xs font-semibold text-slate-600 mb-1">ニックネーム（任意・結果共有用）</label>
             <input id="input-nickname" type="text" maxlength="24" placeholder="例：エンシェントドラゴン" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">※ 完了時のテスト結果・アンケート・端末情報（入力したニックネーム含む）は研究集計用シートへ自動送信されます（ニックネームは任意）。</p>
           </div>
 
           <div class="pt-1">
@@ -355,6 +357,7 @@
             <div class="text-[11px] text-slate-500 mt-1">3課題の行動データから算出</div>
           </div>
         </div>
+        <p class="text-xs text-slate-500 leading-relaxed">※ 点数に良い・悪いはありません。高いほど「音で読む傾向」、低いほど「見た目で読む傾向」が強いことを表します。</p>
       </div>
 
       <!-- 4-Quadrant Chart -->
@@ -379,7 +382,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
           <div class="text-xs font-bold text-indigo-600">TEST B：漢字→音韻変換</div>
           <div class="text-2xl font-bold text-slate-900" id="res-b-acc">—</div>
-          <div class="text-xs text-slate-500">制限時間内の正答率（反応時間中央値）</div>
+          <div class="text-xs text-slate-500">制限時間内の正答率</div>
           <div id="res-b-breakdown" class="pt-2 border-t border-slate-100 text-xs space-y-1 text-slate-600"></div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
@@ -505,9 +508,9 @@
         <button id="btn-close-modal" type="button" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-2">&times;</button>
       </div>
       <div class="text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed">
-        <p><strong>TEST A（同音異義語トラップ）</strong>：浅野・横澤 (2004, 2005) および Sakuma et al. (1998) に基づく2×2統制設計。「同音・視覚類似」「同音・視覚非類似」「非同音・視覚類似」「無関係誤字」を比較し、視覚的見落としを差し引いた純粋な音韻干渉を抽出します。</p>
-        <p><strong>TEST B（漢字→音韻変換）</strong>：Nedergaard &amp; Lupyan (2024, <em>Psychological Science</em>) の無内言（Anendophasia）研究で最も群間差が出た視覚→音韻判断の日本語版。字面からは判別できない「ん／っ」の有無を時間制限下で判定します。</p>
-        <p><strong>TEST C（構音抑制 vs 指タッピング）</strong>：稲継・日髙 (2022) および Baddeley et al. (1981) に基づく二重課題法。120 BPM の「1・2・3・4」唱和と指タッピングの差分をとることで、一般的な注意負荷を除いた純粋な音韻ループ依存度を測ります。</p>
+        <p><strong>TEST A（同音異義語トラップ）</strong>：浅野・横澤 (2004, 2005) の日本語校正読み研究と、Sakuma et al. (1998) の2×2統制設計を参考にした課題。「同音・視覚類似」「同音・視覚非類似」「非同音・視覚類似」「無関係誤字」を比較し、視覚的見落としを差し引いた純粋な音韻干渉を抽出します。</p>
+        <p><strong>TEST B（漢字→音韻変換）</strong>：Nedergaard &amp; Lupyan (2024, <em>Psychological Science</em>) で無内言群と差がみられた音韻判断（韻判断）課題に着想を得た日本語版。字面からは判別できない「ん／っ」の有無を時間制限下で判定します。</p>
+        <p><strong>TEST C（構音抑制 vs 指タッピング）</strong>：Baddeley et al. (1981) らの構音抑制パラダイムを参考に、一般的な運動・注意負荷を統制する対照条件（指タッピング）を組み合わせた二重課題法（日本語黙読における内的音声化の機能研究として稲継・日髙, 2022 も参考）。120 BPM の「1・2・3・4」唱和と指タッピングの差分をとることで、音韻ループ（脳内の音声リハーサル）への依存度を推定します。</p>
         <p><strong>事後アンケート</strong>：テスト前に「脳内音声の有無」を聞くとプライミング（冷蔵庫の電気現象）が起きるため、あえて全テスト終了後に配置しています。</p>
       </div>
       <div class="pt-2 flex justify-end">
@@ -1048,18 +1051,18 @@
 
         if (condType === 'AS') {
           title.textContent = '「1・2・3・4」と唱えながら短文理解';
-          desc.textContent = `${introPrefix}画面のメトロノーム（120 BPM）に合わせて、声に出して「1・2・3・4…」と一定ペースで唱え続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース）。`;
+          desc.textContent = `${introPrefix}画面のメトロノーム（120 BPM）に合わせて、声に出して「1・2・3・4…」と一定ペースで唱え続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース・最大12秒で自動移行 / PC：読解終了 Space / Enter・回答 ← / →）。`;
           ex.innerHTML = `
             <div class="font-bold text-indigo-700 text-xs">重要ルール（構音抑制）：</div>
-            <p class="text-xs text-slate-600">文を読んでいる途中で<strong>発声が止まらないように</strong>、小さい声で構わないのでリズム通り「1・2・3・4」を唱え続けてください。<strong>質問が出たら手と声を止めて答えてください。</strong></p>
+            <p class="text-xs text-slate-600">文を読んでいる途中で<strong>発声が止まらないように</strong>、小さい声で構わないのでリズム通り「1・2・3・4」を唱え続けてください。<strong>質問が出たら声を止めて答えてください。</strong></p>
             <div class="text-xs text-slate-500 pt-1">例：「岡田が原田を追いかけた」→ 読めたら進む → 質問「追いかけたのは？」→ <strong>岡田</strong></div>
           `;
         } else {
           title.textContent = '指をトントン叩きながら短文理解';
-          desc.textContent = `${introPrefix}口を閉じたまま、画面のメトロノーム（120 BPM）に合わせて空いている指で机（または太もも）をトントンと叩き続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース）。`;
+          desc.textContent = `${introPrefix}口を閉じたまま、画面のメトロノーム（120 BPM）に合わせて空いている指で机（または太もも）をトントンと叩き続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース・最大12秒で自動移行 / PC：読解終了 Space / Enter・回答 ← / →）。`;
           ex.innerHTML = `
             <div class="font-bold text-indigo-700 text-xs">重要ルール（対照条件）：</div>
-            <p class="text-xs text-slate-600">声は出さず、リズムに合わせて指だけトントンと動かし続けてください。<strong>質問が出たら手と声を止めて答えてください。</strong></p>
+            <p class="text-xs text-slate-600">声は出さず、リズムに合わせて指だけトントンと動かし続けてください。<strong>質問が出たら指を止めて答えてください。</strong></p>
             <div class="text-xs text-slate-500 pt-1">例：「藤本を西田が追い越した」→ 読めたら進む → 質問「追い越したのは？」→ <strong>西田</strong></div>
           `;
         }
@@ -1068,7 +1071,7 @@
 
     function setTestCBanner(condType, isQuestion) {
       if (isQuestion) {
-        $('testc-dual-title').textContent = '手と声を止めて回答してください';
+        $('testc-dual-title').textContent = condType === 'AS' ? '声を止めて回答してください' : '指を止めて回答してください';
         $('testc-dual-sub').textContent = '質問に答えると次の文でリズムを再開します';
       } else if (condType === 'AS') {
         $('testc-dual-title').textContent = '声に出して「1・2・3・4」を唱え続ける';
@@ -1288,11 +1291,13 @@
         : Math.max(0, Math.round(performance.now() - state.testCReadStartTime));
       const item = state.trials[state.trialIndex];
       const blockIdx = ['C1', 'C2', 'C3', 'C4'].indexOf(state.currentTask);
-      setTestCBanner(state.testCOrder[blockIdx], true);
+      const condType = state.testCOrder[blockIdx];
+      const stopPrompt = condType === 'AS' ? '声を止めて、質問に答えてください' : '指を止めて、質問に答えてください';
+      setTestCBanner(condType, true);
 
       requestAnimationFrame(() => {
         $('testc-read-done-wrap').classList.add('hidden');
-        $('testc-stage-badge').textContent = '手と声を止めて、質問に答えてください（まもなく選択可）';
+        $('testc-stage-badge').textContent = `${stopPrompt}（まもなく選択可）`;
         $('testc-sentence').textContent = '';
         $('testc-question').textContent = item.question;
         $('testc-question').classList.remove('hidden');
@@ -1305,7 +1310,7 @@
         state.testCInputLockTimerId = setTimeout(() => {
           state.testCInputLockTimerId = null;
           if (state.currentScreen !== 'testc' || state.testCPhase !== 'transition') return;
-          $('testc-stage-badge').textContent = '手と声を止めて、質問に答えてください';
+          $('testc-stage-badge').textContent = stopPrompt;
           $('testc-choices').classList.remove('opacity-40', 'pointer-events-none');
           state.testCPhase = 'question';
           state.trialStartTime = performance.now();
@@ -1699,7 +1704,7 @@
       const warn = $('res-warning-banner');
       if (s.survey.q6 > 0) {
         warn.classList.remove('hidden');
-        warn.innerHTML = `<strong>補足メモ：</strong>TEST A・B中に「声出し／口パクがあった」と回答されました。先行研究（Nedergaard &amp; Lupyan, 2024）では外言を使うと無音派と読み上げ派の差が埋まることが知られているため、実際の客観スコアがやや高めに計測されている可能性があります。`;
+        warn.innerHTML = `<strong>補足メモ：</strong>TEST A・B中に「声出し／口パクがあった」と回答されました。先行研究（Nedergaard &amp; Lupyan, 2024）では実際に声に出したり口を動かしたりすると無音派と読み上げ派の差が埋まることが知られているため、実際の客観スコアがやや高めに計測されている可能性があります。`;
       } else {
         warn.classList.add('hidden');
       }
@@ -1712,14 +1717,14 @@
         <div class="flex justify-between"><span>同音・視覚非類似の見逃し</span><span class="font-mono font-semibold">${s.testA.hdMiss.toFixed(0)}%</span></div>
         <div class="flex justify-between"><span>非同音・視覚類似の見逃し</span><span class="font-mono font-semibold">${s.testA.nsMiss.toFixed(0)}%</span></div>
         <div class="flex justify-between"><span>無関係誤字の見逃し</span><span class="font-mono font-semibold">${s.testA.udMiss.toFixed(0)}%</span></div>
-        <div class="flex justify-between"><span>正文の正答率 / RT中央値</span><span class="font-mono font-semibold">${s.testA.okAcc.toFixed(0)}% / ${s.testA.medRT}ms</span></div>
+        <div class="flex justify-between"><span>正文の正答率 / RT中央値</span><span class="font-mono font-semibold">${s.testA.okAcc.toFixed(0)}% / ${s.testA.okMedRT}ms</span></div>
       `;
 
       $('res-b-acc').textContent = `${s.testB.acc.toFixed(1)}%`;
       const relPct = Math.round((s.testB.bRelRatio || 1) * 100);
       const baseRtLabel = s.testB.baseRT > 0 ? `${s.testB.baseRT}ms` : '—';
       $('res-b-breakdown').innerHTML = `
-        <div class="flex justify-between"><span>相対スピード（基準比）</span><span class="font-mono font-semibold">${relPct}%</span></div>
+        <div class="flex justify-between"><span>相対コスト比（正答率補正IES比・低いほど高速）</span><span class="font-mono font-semibold">${relPct}%</span></div>
         <div class="flex justify-between"><span>正答RT / 基準（TEST A）</span><span class="font-mono font-semibold">${s.testB.medRT}ms / ${baseRtLabel}</span></div>
         <div class="flex justify-between"><span>他者推測（世間の読み上げ率）</span><span class="font-mono font-semibold">${s.survey.q5}%</span></div>
         <div class="flex justify-between"><span>主な手がかり</span><span class="font-semibold text-right">${s.survey.q8.length ? s.survey.q8.join(' / ') : '未選択'}</span></div>
@@ -2104,7 +2109,7 @@
           handleResponseAB(false);
         }
       } else if (state.currentScreen === 'testc' && state.awaitingResponse) {
-        if (state.testCPhase === 'sentence' && (e.key === ' ' || e.key === 'Enter')) {
+        if (state.testCPhase === 'sentence' && (e.key === ' ' || e.code === 'Space' || e.key === 'Enter' || e.code === 'Enter')) {
           e.preventDefault();
           advanceTestCToQuestion(false);
         } else if (state.testCPhase === 'question') {
