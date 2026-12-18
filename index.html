@@ -1144,7 +1144,7 @@
       }
 
       if (state.isPractice) {
-        showToast(correct ? `正解！（${rt}ms）` : `不正解（正解は「${item.answer}」）`);
+        showToast(correct ? `正解！（読解 ${state.testCReadRT}ms）` : `不正解（正解は「${item.answer}」）`);
       }
 
       state.trialIndex++;
