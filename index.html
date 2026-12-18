@@ -194,7 +194,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5">
         <div class="flex items-center justify-between text-xs font-medium text-slate-500">
           <span id="testc-phase-label" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold">TEST C</span>
-          <span id="testc-counter">1 / 8</span>
+          <span id="testc-counter">1 / 4</span>
         </div>
 
         <!-- Metronome Banner -->
@@ -498,7 +498,7 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
 
   <!-- Science Info Modal -->
-  <div id="science-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="science-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-xl">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-base font-bold text-slate-900">この測定ツールの科学的背景</h3>
@@ -2041,8 +2041,8 @@
     $('btn-start-practice').addEventListener('click', () => launchTask(true));
     $('btn-skip-practice').addEventListener('click', () => launchTask(false));
 
-    $('btn-resp-left').addEventListener('click', () => handleResponseAB(true));
-    $('btn-resp-right').addEventListener('click', () => handleResponseAB(false));
+    $('btn-resp-left').addEventListener('click', () => { $('btn-resp-left').blur(); handleResponseAB(true); });
+    $('btn-resp-right').addEventListener('click', () => { $('btn-resp-right').blur(); handleResponseAB(false); });
     $('btn-testc-read-done').addEventListener('click', () => advanceTestCToQuestion(false));
     $('btn-testc-left').addEventListener('click', () => handleResponseC(0));
     $('btn-testc-right').addEventListener('click', () => handleResponseC(1));
@@ -2078,17 +2078,28 @@
       if (e.target === $('science-modal')) toggleModal(false);
     });
 
+    const isLeftResponseKey = (e) =>
+      e.key === 'ArrowLeft' || e.code === 'ArrowLeft' ||
+      e.key === 'z' || e.key === 'Z' || e.code === 'KeyZ' ||
+      e.key === 'a' || e.key === 'A' || e.code === 'KeyA';
+    const isRightResponseKey = (e) =>
+      e.key === 'ArrowRight' || e.code === 'ArrowRight' ||
+      e.key === 'x' || e.key === 'X' || e.code === 'KeyX' ||
+      e.key === 'd' || e.key === 'D' || e.code === 'KeyD';
+
     document.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       if (!$('science-modal').classList.contains('hidden')) {
         if (e.key === 'Escape') toggleModal(false);
         return;
       }
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
       if (state.currentScreen === 'trial' && state.awaitingResponse) {
-        if (e.key === 'ArrowLeft' || e.key === 'z' || e.key === 'Z' || e.key === 'a' || e.key === 'A') {
+        if (isLeftResponseKey(e)) {
           e.preventDefault();
           handleResponseAB(true);
-        } else if (e.key === 'ArrowRight' || e.key === 'x' || e.key === 'X' || e.key === 'd' || e.key === 'D') {
+        } else if (isRightResponseKey(e)) {
           e.preventDefault();
           handleResponseAB(false);
         }
@@ -2097,10 +2108,10 @@
           e.preventDefault();
           advanceTestCToQuestion(false);
         } else if (state.testCPhase === 'question') {
-          if (e.key === 'ArrowLeft' || e.key === 'z' || e.key === 'Z' || e.key === 'a' || e.key === 'A') {
+          if (isLeftResponseKey(e)) {
             e.preventDefault();
             handleResponseC(0);
-          } else if (e.key === 'ArrowRight' || e.key === 'x' || e.key === 'X' || e.key === 'd' || e.key === 'D') {
+          } else if (isRightResponseKey(e)) {
             e.preventDefault();
             handleResponseC(1);
           }
