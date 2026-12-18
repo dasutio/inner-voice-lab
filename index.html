@@ -331,6 +331,7 @@
         </div>
         <div>
           <h2 id="res-type-title" class="text-2xl sm:text-3xl font-bold text-slate-900"></h2>
+          <p id="res-type-tagline" class="text-sm font-bold text-indigo-600 mt-1"></p>
           <p id="res-type-desc" class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed"></p>
         </div>
         <div id="res-warning-banner" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900"></div>
@@ -389,33 +390,82 @@
         </div>
       </div>
 
-      <!-- Discord Share & Export -->
+      <!-- Simple Share Section -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-sm sm:text-base font-bold text-slate-900">Discord共有・データ出力</h3>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">結果をシェアする</h3>
               <span id="res-sync-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
             </div>
-            <p class="text-xs text-slate-500">身内サーバーにそのまま貼って比較したり、全試行の生データを書き出せます。</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="btn-copy-discord" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
-              Discord用テキストをコピー
-            </button>
-            <button id="btn-export-json" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-              JSON出力
-            </button>
-            <button id="btn-export-csv" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-              CSV出力
-            </button>
+            <p class="text-xs text-slate-500">ボタンひとつで診断結果とURLをまとめてコピーできます。DiscordやLINEなどにそのまま貼れます。</p>
           </div>
         </div>
+
+        <button id="btn-copy-discord" type="button" class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm sm:text-base font-bold shadow-sm transition flex items-center justify-center gap-2">
+          <span>Share（結果＋リンクをコピー）</span>
+        </button>
+
         <pre id="discord-preview" class="selectable text-xs bg-slate-900 text-slate-100 rounded-xl p-4 overflow-x-auto leading-relaxed font-mono"></pre>
-        <div class="flex justify-end pt-1">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <details class="text-xs text-slate-500">
+            <summary class="cursor-pointer hover:text-slate-700 font-medium">詳細データ出力（研究・集計用）</summary>
+            <div class="flex gap-2 mt-2">
+              <button id="btn-export-json" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">JSON出力</button>
+              <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">CSV出力</button>
+            </div>
+          </details>
           <button id="btn-restart" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
             トップに戻る / もう一度測る
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: SHARED RESULT VIEW (#r=...) -->
+    <section id="screen-shared" class="hidden fade-in space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="shared-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">シェアされた診断結果</span>
+          <span class="text-xs font-medium text-slate-400">Inner Voice Lab</span>
+        </div>
+        <div>
+          <p id="shared-who" class="text-sm font-bold text-slate-500"></p>
+          <h2 id="shared-type-title" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1"></h2>
+          <p id="shared-type-tagline" class="text-sm font-bold text-indigo-600 mt-1"></p>
+          <p id="shared-type-desc" class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">主観的・脳内音声スコア</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="shared-subj" class="text-3xl font-bold text-indigo-600">0</span>
+              <span class="text-xs text-slate-400">/ 100</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">客観的・音韻依存インデックス</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="shared-obj" class="text-3xl font-bold text-emerald-600">0</span>
+              <span class="text-xs text-slate-400">/ 100</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="shared-mini-stats" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+
+        <button id="btn-shared-try-myself" type="button" class="w-full py-4 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-sm transition flex flex-col items-center">
+          <span>自分も測定してみる！（約6分）</span>
+          <span class="text-xs font-normal text-indigo-100 mt-0.5">測定が終わると、この人と4象限グラフで比較できます</span>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+        <h3 class="text-sm font-bold text-slate-900">4象限プロファイル位置</h3>
+        <div class="relative h-64 w-full">
+          <canvas id="shared-quadrant-chart"></canvas>
         </div>
       </div>
     </section>
@@ -453,6 +503,7 @@
     //    空文字 '' の場合はローカル動作のみ。GASをデプロイしたURLを貼ると自動送信されます。
     // =========================================================================
     const COLLECTOR_ENDPOINT_URL = '';
+    const PUBLIC_SHARE_URL = 'https://dasutio.github.io/inner-voice-lab/';
 
     // =========================================================================
     // 1. SCIENTIFICALLY CONTROLLED JAPANESE STIMULI
@@ -622,7 +673,9 @@
       },
       survey: null,
       summary: null,
-      chartInstance: null
+      chartInstance: null,
+      sharedChartInstance: null,
+      comparedFriend: null
     };
 
     // =========================================================================
@@ -659,11 +712,11 @@
     }
 
     function showScreen(name) {
-      ['home', 'instruction', 'trial', 'testc', 'survey', 'results'].forEach(s => {
+      ['home', 'instruction', 'trial', 'testc', 'survey', 'results', 'shared'].forEach(s => {
         $('screen-' + s).classList.toggle('hidden', s !== name);
       });
       state.currentScreen = name;
-      $('global-progress-wrap').classList.toggle('hidden', name === 'home' || name === 'results');
+      $('global-progress-wrap').classList.toggle('hidden', name === 'home' || name === 'results' || name === 'shared');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1190,6 +1243,110 @@
     // =========================================================================
     // 8. SCORING, 4-QUADRANT CLASSIFICATION & VISUALIZATION
     // =========================================================================
+    function classifyType(subjScore, objScore) {
+      if (subjScore >= 50 && objScore >= 50) {
+        return {
+          typeBadge: '第1象限 · 読み上げ派（一致）',
+          typeTitle: '🎙️ 脳内ナレーター型',
+          typeTagline: '頭の中に専属ボイスが常駐する、王道の読み上げ派',
+          typeDesc: '自分の感覚とテスト結果が見事に一致しています。文章を読むときに脳内音声（音韻ループ）をしっかり再生して意味や語順を保つタイプで、同音変換ミスや声出しブロックの影響がはっきり出ます。'
+        };
+      }
+      if (subjScore < 50 && objScore < 50) {
+        return {
+          typeBadge: '第3象限 · 無音派（一致）',
+          typeTitle: '⚡ 視覚ダイレクト型',
+          typeTagline: '文字を音にせず意味へ直結させる、高速無音リーダー',
+          typeDesc: '感覚としてもデータ上も、音に変換せず見た目から直接意味をつかむ傾向が強いタイプです。同音異義語の変換ミスに騙されにくく、声出しブロックの影響も比較的小さめです。'
+        };
+      }
+      if (subjScore < 50 && objScore >= 50) {
+        return {
+          typeBadge: '第2象限 · 無自覚な音韻処理',
+          typeTitle: '🕵️ 隠れラジオ型',
+          typeTagline: '無音だと思いきや、脳の奥ではしっかり音に変換しているタイプ',
+          typeDesc: '「頭の中で声は聞こえない」と感じていますが、行動データ上は音韻チャンネルがしっかり稼働しています。意識には上らない圧縮された音のコードで文章を処理している可能性が高いレアタイプです。'
+        };
+      }
+      return {
+        typeBadge: '第4象限 · ハイブリッド切替',
+        typeTitle: '💡 冷蔵庫の電気型',
+        typeTagline: '普段は声で読むのに、いざとなれば無音にも切り替えられる柔軟派',
+        typeDesc: '普段は「頭の中で喋っている」と感じていますが、高速判定や音声封鎖下では視覚ルートへ上手に切り替えられています。意識を向けた瞬間だけ脳内音声が点灯する「冷蔵庫の電気」現象が起きやすいタイプです。'
+      };
+    }
+
+    function encodeSharePayload(s) {
+      const compact = {
+        n: s.nickname,
+        s: s.subjScore,
+        o: s.objScore,
+        a: Math.round(s.testA.homophoneEffect * 10) / 10,
+        b: Math.round(s.testB.acc * 10) / 10,
+        c: Math.round(s.testC.rtDelayPct * 10) / 10
+      };
+      const bytes = new TextEncoder().encode(JSON.stringify(compact));
+      let bin = '';
+      bytes.forEach(byte => { bin += String.fromCharCode(byte); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeSharePayload(hashStr) {
+      try {
+        const m = hashStr.match(/r=([A-Za-z0-9_-]+)/);
+        if (!m) return null;
+        let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const data = JSON.parse(new TextDecoder().decode(bytes));
+        if (typeof data.s !== 'number' || typeof data.o !== 'number') return null;
+        return {
+          nickname: String(data.n || 'ゲスト').slice(0, 24),
+          subjScore: clamp(Math.round(data.s), 0, 100),
+          objScore: clamp(Math.round(data.o), 0, 100),
+          a: Number(data.a) || 0,
+          b: Number(data.b) || 0,
+          c: Number(data.c) || 0
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function renderSharedFriendView(friend) {
+      state.comparedFriend = friend;
+      const cls = classifyType(friend.subjScore, friend.objScore);
+      const sign = (v) => (v > 0 ? '+' : '') + Number(v).toFixed(1);
+
+      $('shared-badge').textContent = cls.typeBadge;
+      $('shared-who').textContent = `${friend.nickname} さんの診断結果`;
+      $('shared-type-title').textContent = `${cls.typeTitle} でした！`;
+      $('shared-type-tagline').textContent = cls.typeTagline;
+      $('shared-type-desc').textContent = cls.typeDesc;
+      $('shared-subj').textContent = friend.subjScore;
+      $('shared-obj').textContent = friend.objScore;
+
+      $('shared-mini-stats').innerHTML = `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">変換ミストラップ</div>
+          <div class="font-mono font-bold text-slate-800 text-sm mt-0.5">${sign(friend.a)}pt</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">漢字サウンド変換</div>
+          <div class="font-mono font-bold text-slate-800 text-sm mt-0.5">${friend.b.toFixed(0)}%</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">声出し負荷</div>
+          <div class="font-mono font-bold text-slate-800 text-sm mt-0.5">${sign(friend.c)}%</div>
+        </div>
+      `;
+
+      showScreen('shared');
+      renderQuadrantChart(friend.subjScore, friend.objScore, 'shared-quadrant-chart', friend.nickname);
+    }
+
     function computeAndRenderResults() {
       // --- Test A ---
       const resA = state.results.A;
@@ -1248,23 +1405,28 @@
       // --- 4-Quadrant Classification ---
       let typeTitle = '';
       let typeBadge = '';
+      let typeTagline = '';
       let typeDesc = '';
       if (subjScore >= 50 && objScore >= 50) {
-        typeBadge = '第1象限 · 一致・読み上げ型';
-        typeTitle = '一致・フル音声ループ型（読み上げ派）';
-        typeDesc = '主観的な自覚と行動データが見事に一致しています。黙読時に脳内音声（音韻ループ）をしっかり稼働させて意味や構文を保持するタイプです。同音異義語トラップや構音抑制で音韻チャンネルへの依存が明確に表れています。';
+        typeBadge = '第1象限 · 読み上げ派（一致）';
+        typeTitle = '🎙️ 脳内ナレーター型';
+        typeTagline = '頭の中に専属ボイスが常駐する、王道の読み上げ派';
+        typeDesc = '自分の感覚とテスト結果が見事に一致しています。文章を読むときに脳内音声（音韻ループ）をしっかり再生して意味や語順を保つタイプで、同音変換ミスや声出しブロックの影響がはっきり出ます。';
       } else if (subjScore < 50 && objScore < 50) {
-        typeBadge = '第3象限 · 一致・無音/視覚型';
-        typeTitle = '一致・視覚ダイレクト型（無音派）';
-        typeDesc = '主観的にも行動データ上も、音声ルートへの依存が低いタイプです。漢字の字形から意味へ直接アクセスする傾向が強く、同音誤字の見落としや構音抑制によるダメージが比較的小さく抑えられています。';
+        typeBadge = '第3象限 · 無音派（一致）';
+        typeTitle = '⚡ 視覚ダイレクト型';
+        typeTagline = '文字を音にせず意味へ直結させる、高速無音リーダー';
+        typeDesc = '感覚としてもデータ上も、音に変換せず見た目から直接意味をつかむ傾向が強いタイプです。同音異義語の変換ミスに騙されにくく、声出しブロックの影響も比較的小さめです。';
       } else if (subjScore < 50 && objScore >= 50) {
-        typeBadge = '第2象限 · 隠れ読み上げ型';
-        typeTitle = '隠れ音韻処理型（無自覚な読み上げ）';
-        typeDesc = '「頭の中で声は聞こえない」と感じていますが、行動データ上では音韻チャンネルがしっかり動いています。意識に上らない抽象的・圧縮的な音韻コードを使って読解している可能性が高い興味深いタイプです。';
+        typeBadge = '第2象限 · 無自覚な音韻処理';
+        typeTitle = '🕵️ 隠れラジオ型';
+        typeTagline = '無音だと思いきや、脳の奥ではしっかり音に変換しているタイプ';
+        typeDesc = '「頭の中で声は聞こえない」と感じていますが、行動データ上は音韻チャンネルがしっかり稼働しています。意識には上らない圧縮された音のコードで文章を処理している可能性が高いレアタイプです。';
       } else {
-        typeBadge = '第4象限 · 「冷蔵庫の電気」型';
-        typeTitle = '「冷蔵庫の電気」型（ハイブリッド切替）';
-        typeDesc = '普段は「頭の中で読み上げている」と強く感じていますが、高速処理や音声封鎖下では視覚・非言語ルートへ柔軟に切り替えられています。意識を向けた瞬間に言語化が点灯する「冷蔵庫の電気」現象が起きやすいタイプです。';
+        typeBadge = '第4象限 · ハイブリッド切替';
+        typeTitle = '💡 冷蔵庫の電気型';
+        typeTagline = '普段は声で読むのに、いざとなれば無音にも切り替えられる柔軟派';
+        typeDesc = '普段は「頭の中で喋っている」と感じていますが、高速判定や音声封鎖下では視覚ルートへ上手に切り替えられています。意識を向けた瞬間だけ脳内音声が点灯する「冷蔵庫の電気」現象が起きやすいタイプです。';
       }
 
       state.summary = {
@@ -1276,6 +1438,8 @@
         objScore,
         typeBadge,
         typeTitle,
+        typeTagline,
+        typeDesc,
         testA: { okAcc, hsMiss, hdMiss, nsMiss, udMiss, homophoneEffect, medRT: aMedRT },
         testB: { acc: bAcc, medRT: bMedRT },
         testC: { asAcc, tapAcc, accDrop, asRT, tapRT, rtDelayPct },
@@ -1292,12 +1456,8 @@
       const s = state.summary;
       $('res-quadrant-badge').textContent = s.typeBadge;
       $('res-type-title').textContent = s.typeTitle;
-      $('res-type-desc').textContent = (() => {
-        if (s.subjScore >= 50 && s.objScore >= 50) return '主観的な自覚と行動データが見事に一致しています。黙読時に脳内音声（音韻ループ）をしっかり稼働させて意味や構文を保持するタイプです。同音異義語トラップや構音抑制で音韻チャンネルへの依存が明確に表れています。';
-        if (s.subjScore < 50 && s.objScore < 50) return '主観的にも行動データ上も、音声ルートへの依存が低いタイプです。漢字の字形から意味へ直接アクセスする傾向が強く、同音誤字の見落としや構音抑制によるダメージが比較的小さく抑えられています。';
-        if (s.subjScore < 50 && s.objScore >= 50) return '「頭の中で声は聞こえない」と感じていますが、行動データ上では音韻チャンネルがしっかり動いています。意識に上らない抽象的・圧縮的な音韻コードを使って読解している可能性が高いタイプです。';
-        return '普段は「頭の中で読み上げている」と強く感じていますが、高速処理や音声封鎖下では視覚・非言語ルートへ柔軟に切り替えられています。意識を向けた瞬間に言語化が点灯する「冷蔵庫の電気」現象が起きやすいタイプです。';
-      })();
+      $('res-type-tagline').textContent = s.typeTagline;
+      $('res-type-desc').textContent = s.typeDesc;
       $('res-meta-info').textContent = `${s.nickname} · ${s.mode === 'full' ? 'フル測定' : 'クイック測定'} · ${s.env.isTouch ? 'タッチ' : 'PC'}`;
 
       $('res-subj-score').textContent = s.subjScore;
@@ -1337,27 +1497,30 @@
         <div class="flex justify-between"><span>正答率の低下幅</span><span class="font-mono font-semibold">${sign(s.testC.accDrop)} pt</span></div>
       `;
 
-      // Discord Share Text
+      // Universal Share Text (with personal result link #r=...)
+      const baseUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:') && !window.location.hostname.includes('localhost')
+        ? window.location.href.split('#')[0].split('?')[0]
+        : PUBLIC_SHARE_URL;
+      const personalShareUrl = `${baseUrl}#r=${encodeSharePayload(s)}`;
       const discordText = [
-        `【Inner Voice Lab 測定結果】`,
-        `名前：${s.nickname}`,
-        `タイプ：${s.typeTitle}（${s.typeBadge}）`,
-        `主観スコア：${s.subjScore}/100 ｜ 客観音韻スコア：${s.objScore}/100`,
-        `・TEST A（同音トラップ効果）：${sign(s.testA.homophoneEffect)}pt（同音見逃し ${((s.testA.hsMiss + s.testA.hdMiss) / 2).toFixed(0)}% vs 統制 ${((s.testA.nsMiss + s.testA.udMiss) / 2).toFixed(0)}%）`,
-        `・TEST B（漢字→音韻変換）：正答率 ${s.testB.acc.toFixed(1)}%（中央値 ${s.testB.medRT}ms）`,
-        `・TEST C（構音抑制コスト）：読解時間 ${sign(s.testC.rtDelayPct)}%（指タップ ${s.testC.tapRT}ms[${s.testC.tapAcc.toFixed(0)}%] → 声出し ${s.testC.asRT}ms[${s.testC.asAcc.toFixed(0)}%]）`,
-        `・世間の読み上げ派予想：${s.survey.q5}%`
+        `${s.typeTitle}でした！（主観 ${s.subjScore} / 客観 ${s.objScore}）`,
+        `「${s.typeTagline}」`,
+        `結果を見る＆あなたも測定する👇`,
+        personalShareUrl
       ].join('\n');
       $('discord-preview').textContent = discordText;
 
       renderQuadrantChart(s.subjScore, s.objScore);
     }
 
-    function renderQuadrantChart(xVal, yVal) {
-      if (state.chartInstance) {
+    function renderQuadrantChart(xVal, yVal, canvasId = 'quadrant-chart', primaryLabel = 'あなた') {
+      const isSharedCanvas = canvasId === 'shared-quadrant-chart';
+      if (isSharedCanvas && state.sharedChartInstance) {
+        state.sharedChartInstance.destroy();
+      } else if (!isSharedCanvas && state.chartInstance) {
         state.chartInstance.destroy();
       }
-      const ctx = $('quadrant-chart').getContext('2d');
+      const ctx = $(canvasId).getContext('2d');
 
       const quadrantPlugin = {
         id: 'quadrantBackground',
@@ -1394,36 +1557,47 @@
           c.font = '600 11px Inter, "Noto Sans JP", sans-serif';
           c.fillStyle = '#64748b';
           c.textAlign = 'left';
-          c.fillText('隠れ読み上げ型', left + 8, top + 16);
-          c.fillText('一致・無音/視覚型', left + 8, bottom - 8);
+          c.fillText('🕵️ 隠れラジオ型', left + 8, top + 16);
+          c.fillText('⚡ 視覚ダイレクト型', left + 8, bottom - 8);
           c.textAlign = 'right';
-          c.fillText('一致・読み上げ型', right - 8, top + 16);
-          c.fillText('冷蔵庫の電気型', right - 8, bottom - 8);
+          c.fillText('🎙️ 脳内ナレーター型', right - 8, top + 16);
+          c.fillText('💡 冷蔵庫の電気型', right - 8, bottom - 8);
           c.restore();
         }
       };
 
-      state.chartInstance = new Chart(ctx, {
+      const datasets = [{
+        label: primaryLabel,
+        data: [{ x: xVal, y: yVal }],
+        backgroundColor: '#4f46e5',
+        borderColor: '#ffffff',
+        borderWidth: 3,
+        pointRadius: 10,
+        pointHoverRadius: 12
+      }];
+      if (!isSharedCanvas && state.comparedFriend) {
+        datasets.push({
+          label: `${state.comparedFriend.nickname} さん`,
+          data: [{ x: state.comparedFriend.subjScore, y: state.comparedFriend.objScore }],
+          backgroundColor: '#f59e0b',
+          borderColor: '#ffffff',
+          borderWidth: 3,
+          pointRadius: 9,
+          pointHoverRadius: 11
+        });
+      }
+
+      const inst = new Chart(ctx, {
         type: 'scatter',
-        data: {
-          datasets: [{
-            label: 'あなた',
-            data: [{ x: xVal, y: yVal }],
-            backgroundColor: '#4f46e5',
-            borderColor: '#ffffff',
-            borderWidth: 3,
-            pointRadius: 10,
-            pointHoverRadius: 12
-          }]
-        },
+        data: { datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { display: false },
+            legend: { display: datasets.length > 1, position: 'top' },
             tooltip: {
               callbacks: {
-                label: (ctxItem) => `主観: ${ctxItem.raw.x} / 客観: ${ctxItem.raw.y}`
+                label: (ctxItem) => `${ctxItem.dataset.label} — 主観: ${ctxItem.raw.x} / 客観: ${ctxItem.raw.y}`
               }
             }
           },
@@ -1442,6 +1616,11 @@
         },
         plugins: [quadrantPlugin]
       });
+      if (isSharedCanvas) {
+        state.sharedChartInstance = inst;
+      } else {
+        state.chartInstance = inst;
+      }
     }
 
     // =========================================================================
@@ -1504,7 +1683,7 @@
     function copyDiscordText() {
       const text = $('discord-preview').textContent;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Discord用テキストをコピーしました！')).catch(() => fallbackCopy(text));
+        navigator.clipboard.writeText(text).then(() => showToast('結果とURLをコピーしました！')).catch(() => fallbackCopy(text));
       } else {
         fallbackCopy(text);
       }
@@ -1519,7 +1698,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Discord用テキストをコピーしました！');
+        showToast('結果とURLをコピーしました！');
       } catch (_) {
         showToast('コピーに失敗しました。手動で選択してください。');
       }
@@ -1646,9 +1825,20 @@
       }
     });
 
+    $('btn-shared-try-myself').addEventListener('click', () => {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+      showScreen('home');
+    });
+
     // Init
     measureFPS();
     renderHistory();
+    if (window.location.hash && window.location.hash.includes('r=')) {
+      const friend = decodeSharePayload(window.location.hash);
+      if (friend) {
+        renderSharedFriendView(friend);
+      }
+    }
   })();
   </script>
 </body>
