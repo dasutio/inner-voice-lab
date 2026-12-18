@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inner Voice Lab — このテストの仕組み・元になった研究</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <a href="./" class="flex items-center gap-2.5 min-w-0 hover:opacity-85 transition">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0">IV</div>
+        <div class="truncate">
+          <div class="text-sm font-bold text-slate-900 leading-tight truncate">Inner Voice Lab</div>
+          <div class="text-[11px] text-slate-500 leading-tight truncate">このテストの仕組み・元になった研究</div>
+        </div>
+      </a>
+      <a href="./" class="shrink-0 text-xs font-bold text-indigo-600 hover:text-indigo-800 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 transition">
+        ← テスト画面に戻る
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- Intro Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
+        📖 ガイド＆解説
+      </span>
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+        Inner Voice Lab ってどんなテスト？
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Discordの「文章を読むとき頭の中で読み上げる？」という雑談から、認知心理学の先行研究を参考に個人が作ってみた体験ツールです。医療や専門的な診断ではなく、自分の読み方のクセを面白がるための遊びツールとして気軽に楽しんでもらえたら嬉しいです。
+      </p>
+    </section>
+
+    <!-- Section 1: 4 Types -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold text-indigo-600">SECTION 1</div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">どうやって4タイプに分けているの？</h2>
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed">
+        このツールでは、あなたの<strong>「感覚（主観）」</strong>と<strong>「実際の反応データ（客観）」</strong>を別々に点数化し、それぞれの <strong>50点ライン</strong> を境目にして4つの象限（タイプ）に分けています。
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-indigo-700">横軸：主観スコア（0〜100点）</div>
+          <p class="text-slate-600 leading-relaxed">
+            事後アンケートの前半4問（「頭の中で声が聞こえる？」「会話調になる？」など）から計算します。
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-emerald-700">縦軸：客観スコア（0〜100点）</div>
+          <p class="text-slate-600 leading-relaxed">
+            3つの課題データ（<strong>TEST A 40%・TEST B 30%・TEST C 30%</strong>）を合わせて、どれだけ「音」を使って読んでいるかを算出します。
+          </p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 leading-relaxed">
+        💡 テスト前に「頭の中で声が聞こえますか？」と尋ねると意識しすぎて普段の読み方が変わってしまうため、アンケートはあえて全テスト終了後に配置しています。
+      </p>
+
+      <!-- 2x2 Type Grid matching quadrant chart -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-slate-500">4タイプの見取り図（グラフの位置と同じ並び）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Top-Left: Hidden Radio (Q2: Subj < 50, Obj >= 50) -->
+          <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/50 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 text-sm">🕵️ 隠れラジオ型</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">左上 · 主観低 × 客観高</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              自覚は無音派なのに、テスト上では脳の奥でしっかり「音」に変換して処理しているレアタイプ。
+            </p>
+          </div>
+
+          <!-- Top-Right: Inner Narrator (Q1: Subj >= 50, Obj >= 50) -->
+          <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 text-sm">🎙️ 脳内ナレーター型</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">右上 · 主観高 × 客観高</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              感覚とデータが一致した王道の読み上げ派。頭の中に専属の朗読ボイスがいて、意味や語順を支えています。
+            </p>
+          </div>
+
+          <!-- Bottom-Left: Visual Direct (Q3: Subj < 50, Obj < 50) -->
+          <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 text-sm">⚡ 視覚ダイレクト型</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">左下 · 主観低 × 客観低</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              感覚とデータが一致した無音派。文字をわざわざ音に直さず、見た目からダイレクトに意味をつかみます。
+            </p>
+          </div>
+
+          <!-- Bottom-Right: Fridge Light (Q4: Subj >= 50, Obj < 50) -->
+          <div class="p-4 rounded-xl border border-sky-200 bg-sky-50/50 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 text-sm">💡 冷蔵庫の電気型</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">右下 · 主観高 × 客観低</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              普段は声で読んでいるつもりが、急いだり声出しで邪魔されたりするとサッと無音処理へ切り替えられる柔軟派。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 3 Tests -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold text-indigo-600">SECTION 2</div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">3つのテストは何を測っているの？</h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="text-sm font-bold text-slate-900">1. TEST A（同音トラップ）— 音に騙されやすさをチェック</div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            たとえば<strong>「駅前の講演で鳩に餌をやる」</strong>（「公園」の誤変換）のように、音だけ合っていて漢字が違う文を素早く見抜けるかを試します。頭の中で音に変換して読む人（音韻媒介効果）ほど、頭の中の読み上げがスムーズに通ってしまうため「正しい文だ！」と騙されやすくなります。見た目で似た漢字のミスとの差をとることで、純粋な「音の影響」を取り出しています。
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="text-sm font-bold text-slate-900">2. TEST B（漢字サウンド判定）— 文字から音への変換スピード</div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            「学校（が<strong>っ</strong>こう）」「天気（て<strong>ん</strong>き）」のように、漢字2文字の読みの中に「ん／っ」が入るかを3秒以内に判定します。見た目の形だけでは答えがわからないため、普段から無意識に文字を音へ変換している人ほど速く正確に答えられ、見た目から意味へ直結させる無音派の人は少し詰まりやすい傾向が出ます。
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="text-sm font-bold text-slate-900">3. TEST C（声出し vs 指トントン）— 音声回路を塞いだときの変化</div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            メトロノームに合わせて声に出して「1・2・3・4…」と唱えながら短文を読む条件と、同じリズムで指をトントン叩きながら読む条件を比べます（心理学では<strong>構音抑制</strong>といいます）。声出しによって脳内の音声回路が塞がれたとき、指トントンと比べて読むスピードや正答率がどれだけ落ちるかを見ることで、普段どれだけ脳内音声に頼って文を理解しているかがわかります。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Fun Research Stories -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold text-indigo-600">SECTION 3</div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">元になった研究の面白い話（ざっくりまとめ）</h2>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+        <div class="space-y-1">
+          <h3 class="font-bold text-slate-900">🎧 読書中に脳内音声が聞こえる人は約8割、聞こえない人は約2割</h3>
+          <p>
+            Vilhauer (2017) の調査などによると、読書中に「頭の中で声が聞こえる」と答える人がおよそ8割いる一方で、約2割（さらに「まったく聞こえない」人は約1割前後）の人は声なしで文章を読んでいると報告されています。お互い自分の感覚が当たり前だと思っているので、話題にすると「えっ、声聞こえないの！？」「逆に全員喋ってるの！？」と盛り上がりやすいテーマです。
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="font-bold text-slate-900">🔬 無音派の新しい名前「Anendophasia（無内言症）」</h3>
+          <p>
+            Nedergaard &amp; Lupyan (2024) は、頭の中の言葉（内言）がほとんどない状態を <strong>Anendophasia（無内言症）</strong> と名付けて研究しました。「症」とついていますが病気や障害ではなく、単なる脳の情報の扱い方の個人差です。普段の読書や理解力に支障はなく、言葉の韻の判定や言語的な記憶課題などで「おっ、処理ルートが違うぞ」という面白い差が出ることがわかっています。
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="font-bold text-slate-900">💡 「冷蔵庫の電気」現象</h3>
+          <p>
+            「冷蔵庫のドアを開けるたびに電気が点いているから、冷蔵庫の中はずっと明るいと思い込んでしまう」という例え話です。同じように、普段は無音で文章を読んでいるのに、「自分は今、声を出して読んでいるかな？」と意識を向けた瞬間だけ頭の中の声がオンになり、「自分は常に読み上げている！」と錯覚することがある、と考えられています。
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="font-bold text-slate-900">🗳️ 「偽の合意効果」</h3>
+          <p>
+            人は誰でも、自分の感じ方や考え方を「世の中の多数派もきっと同じだろう」と見積もりがちです（偽の合意効果）。事後アンケートの最後にある「世の中で脳内音声が聞こえる人は何％くらいだと思う？」という質問は、自分のスタイルによって予想がどうズレるかを楽しむための遊び要素として入れています。
+          </p>
+        </div>
+      </div>
+
+      <!-- Collapsible References -->
+      <details class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600">
+        <summary class="cursor-pointer font-bold text-slate-700 hover:text-indigo-700 transition">
+          参考にした先行研究（興味ある人向け）
+        </summary>
+        <ul class="mt-3 space-y-2 list-disc list-inside leading-relaxed text-slate-600">
+          <li>浅野倫子・横澤一彦 (2004, 2005)：日本語の文読解における誤字検出と音韻・視覚類似性効果（TEST A の同音トラップ設計の参考）</li>
+          <li>稲継由起子 (2022)：構音抑制課題を用いた日本語黙読時の音韻符号化・保持に関する研究（TEST C 対照条件の参考）</li>
+          <li>Vilhauer, R. P. (2017)：読書中の内的音声体験（Inner Reading Voices）の頻度と個人差に関する調査</li>
+          <li>Nedergaard, J. S. K., &amp; Lupyan, G. (2024)：<em>Not Everybody Has an Inner Voice: Behavioral Consequences of Anendophasia</em>, <em>Psychological Science</em>（TEST B 音韻判断の参考）</li>
+          <li>Baddeley, A. D., Eldridge, M., &amp; Lewis, V. (1981)：黙読とワーキングメモリの音韻ループ（構音抑制パラダイムの古典）</li>
+          <li>Daneman, M., &amp; Stainton, M. (1991)：文章理解・校正課題における音韻符号化の個人差と誤字見落とし研究</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Bottom Back Button -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-slate-500 text-center sm:text-left">
+        別タブで開いた場合は、このタブを閉じても元の結果画面に戻れます。
+      </p>
+      <a href="./" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        ← テスト画面に戻る
+      </a>
+    </div>
+
+  </main>
+</body>
+</html>
