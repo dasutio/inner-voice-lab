@@ -16,6 +16,7 @@
 const DISCORD_WEBHOOK_URL = '';
 
 const SHEET_NAME = 'Results';
+const MAX_PAYLOAD_CHARS = 150000;
 
 const HEADERS = [
   'timestamp',
@@ -53,9 +54,41 @@ const HEADERS = [
   'raw_trials_json'
 ];
 
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function sanitizeCell(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v !== 'string') return v;
+  if (/^[\s\u0009\u000d]*[=+\-@]/.test(v) || /^[\t\r]/.test(v)) {
+    return "'" + v;
+  }
+  return v;
+}
+
 function doPost(e) {
   try {
-    const payload = JSON.parse(e.postData.contents);
+    const rawBody = e && e.postData && typeof e.postData.contents === 'string' ? e.postData.contents : '';
+    if (!rawBody) {
+      return jsonResponse({ status: 'error', message: 'Invalid request' });
+    }
+    if (rawBody.length > MAX_PAYLOAD_CHARS) {
+      return jsonResponse({ status: 'error', message: 'Payload too large' });
+    }
+
+    let payload;
+    try {
+      payload = JSON.parse(rawBody);
+    } catch (_) {
+      return jsonResponse({ status: 'error', message: 'Invalid request' });
+    }
+    if (!payload || typeof payload !== 'object') {
+      return jsonResponse({ status: 'error', message: 'Invalid request' });
+    }
+
     const s = payload.summary || {};
     const a = s.testA || {};
     const b = s.testB || {};
@@ -63,24 +96,14 @@ function doPost(e) {
     const sv = s.survey || {};
     const env = s.env || {};
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
-    if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
-    }
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow(HEADERS);
-      sheet.setFrozenRows(1);
-    }
-
     const row = [
-      s.timestamp || new Date().toISOString(),
-      s.nickname || 'ゲスト',
-      s.mode || '',
+      sanitizeCell(String(s.timestamp || new Date().toISOString())),
+      sanitizeCell(String(s.nickname || 'ゲスト').slice(0, 64)),
+      sanitizeCell(String(s.mode || '')),
       env.isTouch ? 'touch' : 'pc',
-      env.fps || '',
-      s.typeBadge || '',
-      s.typeTitle || '',
+      env.fps ?? '',
+      sanitizeCell(String(s.typeBadge || '')),
+      sanitizeCell(String(s.typeTitle || '')),
       s.subjScore ?? '',
       s.objScore ?? '',
       round1(a.homophoneEffect),
@@ -105,23 +128,35 @@ function doPost(e) {
       sv.q5 ?? '',
       sv.q6 ?? '',
       sv.q7 ?? '',
-      Array.isArray(sv.q8) ? sv.q8.join(' / ') : '',
-      JSON.stringify(payload.trials || {})
+      sanitizeCell(Array.isArray(sv.q8) ? sv.q8.map(String).join(' / ') : ''),
+      sanitizeCell(JSON.stringify(payload.trials || {}))
     ];
 
-    sheet.appendRow(row);
+    const lock = LockService.getScriptLock();
+    lock.waitLock(15000);
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let sheet = ss.getSheetByName(SHEET_NAME);
+      if (!sheet) {
+        sheet = ss.insertSheet(SHEET_NAME);
+      }
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow(HEADERS);
+        sheet.setFrozenRows(1);
+      }
+      sheet.appendRow(row);
+    } finally {
+      lock.releaseLock();
+    }
 
     if (DISCORD_WEBHOOK_URL) {
       postToDiscord(s, a, b, c, sv);
     }
 
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: 'ok' }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return jsonResponse({ status: 'ok' });
   } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: 'error', message: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
+    console.error(err);
+    return jsonResponse({ status: 'error', message: 'Internal error' });
   }
 }
 

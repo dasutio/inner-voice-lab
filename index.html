@@ -256,7 +256,7 @@
           </div>
 
           <div class="space-y-4 pt-2">
-            <h3 class="text-sm font-bold text-indigo-700 border-b border-indigo-100 pb-1.5">Part B：今のテスト中の解き方チェック（結果の補正に重要）</h3>
+            <h3 class="text-sm font-bold text-indigo-700 border-b border-indigo-100 pb-1.5">Part B：今のテスト中の解き方チェック（参考記録として集計します）</h3>
 
             <div class="space-y-2">
               <p class="text-sm font-semibold text-slate-800">Q6. TEST A・Bの最中、実際に声に出したり、唇や舌を小さく動かしたりしましたか？</p>
@@ -535,17 +535,17 @@
     // Types: 'OK' (correct), 'HS' (homophone+visual similar), 'HD' (homophone+visual dissimilar),
     //        'NS' (non-homophone+visual similar), 'UD' (unrelated error)
     const TEST_A_PRACTICE = [
-      { text: '朝の公園で犬と散歩をした', isCorrect: true, cond: 'OK', note: '正文' },
+      { text: '朝の海岸で犬と散歩をした', isCorrect: true, cond: 'OK', note: '正文' },
       { text: 'テストの点数に大変満足した', isCorrect: true, cond: 'OK', note: '正文' },
-      { text: '大きな地震で机が揺れた', isCorrect: true, cond: 'OK', note: '正文' },
-      { text: '駅の改札で財布を冷蔵庫した', isCorrect: false, cond: 'UD', note: '誤字（落とした→冷蔵庫した）' }
+      { text: '音楽室でピアノの演奏を効いた', isCorrect: false, cond: 'HD', note: '誤字（聴いた→効いた）' },
+      { text: '朝の台所で冷たい鉛筆を飲んだ', isCorrect: false, cond: 'UD', note: '誤字（水→鉛筆）' }
     ];
 
     const TEST_A_POOL = [
       // HS: Homophone + Visually Similar (4)
-      { text: '製品の品質を保障します', isCorrect: false, cond: 'HS', target: '保障(正:保証)' },
+      { text: '受付で身分の照明を求められる', isCorrect: false, cond: 'HS', target: '照明(正:証明)' },
       { text: 'それ意外の案はなかった', isCorrect: false, cond: 'HS', target: '意外(正:以外)' },
-      { text: '消防車が家事の現場へ急ぐ', isCorrect: false, cond: 'HS', target: '家事(正:火事)' },
+      { text: '次の駅まで電車で異動する', isCorrect: false, cond: 'HS', target: '異動(正:移動)' },
       { text: '南国の温暖な機構が好きだ', isCorrect: false, cond: 'HS', target: '機構(正:気候)' },
       // HD: Homophone + Visually Dissimilar (4)
       { text: '心から君の検討を祈る', isCorrect: false, cond: 'HD', target: '検討(正:健闘)' },
@@ -553,9 +553,9 @@
       { text: '新聞汽車が現場を取材した', isCorrect: false, cond: 'HD', target: '汽車(正:記者)' },
       { text: '駅前の講演で鳩に餌をやる', isCorrect: false, cond: 'HD', target: '講演(正:公園)' },
       // NS: Non-Homophone + Visually Similar (4)
-      { text: '製品の品質を保育します', isCorrect: false, cond: 'NS', target: '保育(正:保証)' },
+      { text: '受付で身分の発明を求められる', isCorrect: false, cond: 'NS', target: '発明(正:証明)' },
       { text: 'それ以南の案はなかった', isCorrect: false, cond: 'NS', target: '以南(正:以外)' },
-      { text: '消防車が食事の現場へ急ぐ', isCorrect: false, cond: 'NS', target: '食事(正:火事)' },
+      { text: '次の駅まで電車で振動する', isCorrect: false, cond: 'NS', target: '振動(正:移動)' },
       { text: '南国の温暖な機嫌が好きだ', isCorrect: false, cond: 'NS', target: '機嫌(正:気候)' },
       // UD: Unrelated Error (4)
       { text: '心から君の余白を祈る', isCorrect: false, cond: 'UD', target: '余白(正:健闘)' },
@@ -565,11 +565,11 @@
       // OK: Correct Sentences (16)
       { text: '友達と駅前の公園を歩いた', isCorrect: true, cond: 'OK', target: '' },
       { text: '熱いお茶をゆっくり飲んだ', isCorrect: true, cond: 'OK', target: '' },
-      { text: '製品の品質を保証します', isCorrect: true, cond: 'OK', target: '' },
+      { text: '受付で身分の証明を求められる', isCorrect: true, cond: 'OK', target: '' },
       { text: '新聞記者が事件を取材した', isCorrect: true, cond: 'OK', target: '' },
       { text: '南国の温暖な気候が好きだ', isCorrect: true, cond: 'OK', target: '' },
       { text: '心から君の健闘を祈る', isCorrect: true, cond: 'OK', target: '' },
-      { text: '消防車が火事の現場へ急ぐ', isCorrect: true, cond: 'OK', target: '' },
+      { text: '次の駅まで電車で移動する', isCorrect: true, cond: 'OK', target: '' },
       { text: 'それ以外の案はなかった', isCorrect: true, cond: 'OK', target: '' },
       { text: '静かな図書館で本を読んだ', isCorrect: true, cond: 'OK', target: '' },
       { text: '冬の朝に白い息を吐いた', isCorrect: true, cond: 'OK', target: '' },
@@ -618,32 +618,32 @@
       { word: '世界', reading: 'せかい', hasTarget: false }
     ];
 
-    // TEST C: 100% Symmetric Reversible Sentences (Zero World-Knowledge / Plausibility Bias)
+    // TEST C: 100% Symmetric Reversible Sentences (OSV order, 1st:2nd = 4:4 balanced)
     const TEST_C_PRACTICE = [
-      { sentence: '佐藤が鈴木を呼び止めた', question: '呼び止めたのは？', options: ['佐藤', '鈴木'], answer: '佐藤' },
-      { sentence: '高橋を田中が見つけた', question: '見つけたのは？', options: ['高橋', '田中'], answer: '田中' }
+      { sentence: '森を岡田が駅まで送った', question: '送られたのは？', options: ['森', '岡田'], answer: '森' },
+      { sentence: '原田を藤本が遠くから呼んだ', question: '呼んだのは？', options: ['原田', '藤本'], answer: '藤本' }
     ];
 
     const TEST_C_SET1 = [
-      { sentence: '犬が猫を追いかけた', question: '追いかけたのは？', options: ['犬', '猫'], answer: '犬' },
       { sentence: '佐藤を鈴木が呼び止めた', question: '呼び止めたのは？', options: ['佐藤', '鈴木'], answer: '鈴木' },
-      { sentence: '青い車が赤い車に抜かれた', question: '抜いたのは？', options: ['青い車', '赤い車'], answer: '赤い車' },
-      { sentence: '田中を山本が迎えに行った', question: '迎えに行ったのは？', options: ['田中', '山本'], answer: '山本' },
-      { sentence: '赤チームが白チームに勝った', question: '負けたのは？', options: ['赤チーム', '白チーム'], answer: '白チーム' },
+      { sentence: '田中を山本が案内した', question: '案内されたのは？', options: ['田中', '山本'], answer: '田中' },
       { sentence: '林を斉藤が写真に撮った', question: '写真を撮ったのは？', options: ['林', '斉藤'], answer: '斉藤' },
-      { sentence: 'ウサギがリスに見つかった', question: '見つけたのは？', options: ['ウサギ', 'リス'], answer: 'リス' },
-      { sentence: '中村を小林が引き止めた', question: '引き止めたのは？', options: ['中村', '小林'], answer: '小林' }
+      { sentence: '中村を小林が引き止めた', question: '引き止められたのは？', options: ['中村', '小林'], answer: '中村' },
+      { sentence: '青い車を赤い車が追い抜いた', question: '追い抜いたのは？', options: ['青い車', '赤い車'], answer: '赤い車' },
+      { sentence: '赤チームを白チームが押し込んだ', question: '押し込まれたのは？', options: ['赤チーム', '白チーム'], answer: '赤チーム' },
+      { sentence: 'ウサギをリスが草むらで見つけた', question: '見つけたのは？', options: ['ウサギ', 'リス'], answer: 'リス' },
+      { sentence: '猫を犬が庭で追いかけた', question: '追いかけられたのは？', options: ['猫', '犬'], answer: '猫' }
     ];
 
     const TEST_C_SET2 = [
-      { sentence: '猫が犬を驚かせた', question: '驚かせたのは？', options: ['猫', '犬'], answer: '猫' },
       { sentence: '高橋を伊藤が笑わせた', question: '笑わせたのは？', options: ['高橋', '伊藤'], answer: '伊藤' },
-      { sentence: '黒い船が白い船に抜かれた', question: '抜いたのは？', options: ['黒い船', '白い船'], answer: '白い船' },
-      { sentence: '渡辺を吉田が見送った', question: '見送ったのは？', options: ['渡辺', '吉田'], answer: '吉田' },
-      { sentence: '東軍が西軍を押し返した', question: '押し返されたのは？', options: ['東軍', '西軍'], answer: '西軍' },
+      { sentence: '渡辺を吉田が見送った', question: '見送られたのは？', options: ['渡辺', '吉田'], answer: '渡辺' },
       { sentence: '加藤を松本が探していた', question: '探していたのは？', options: ['加藤', '松本'], answer: '松本' },
-      { sentence: 'キツネがタヌキに呼ばれた', question: '呼んだのは？', options: ['キツネ', 'タヌキ'], answer: 'タヌキ' },
-      { sentence: '井上を木村が助けた', question: '助けたのは？', options: ['井上', '木村'], answer: '木村' }
+      { sentence: '井上を木村が助けた', question: '助けられたのは？', options: ['井上', '木村'], answer: '井上' },
+      { sentence: '黒い船を白い船が追い抜いた', question: '追い抜いたのは？', options: ['黒い船', '白い船'], answer: '白い船' },
+      { sentence: '東軍を西軍が押し返した', question: '押し返されたのは？', options: ['東軍', '西軍'], answer: '東軍' },
+      { sentence: 'キツネをタヌキが大きな声で呼んだ', question: '呼んだのは？', options: ['キツネ', 'タヌキ'], answer: 'タヌキ' },
+      { sentence: 'クマをシカが森で驚かせた', question: '驚かされたのは？', options: ['クマ', 'シカ'], answer: 'クマ' }
     ];
 
     const SURVEY_PART_A_ITEMS = [
@@ -681,10 +681,12 @@
       metronomeBeat: 0,
       beepEnabled: true,
       audioCtx: null,
-      testCPhase: 'idle', // 'fixation' | 'sentence' | 'question'
+      testCPhase: 'idle', // 'fixation' | 'sentence' | 'transition' | 'question'
       testCPhaseTimerId: null,
+      testCInputLockTimerId: null,
       testCReadStartTime: 0,
       testCReadRT: 0,
+      testCReadTimeout: false,
 
       // Collected results
       results: {
@@ -714,9 +716,14 @@
       return a;
     }
 
+    function safeFinite(v, fallback = 0) {
+      return typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+    }
+
     function median(nums) {
-      if (!nums.length) return 0;
-      const s = nums.slice().sort((a, b) => a - b);
+      const valid = (nums || []).filter(n => typeof n === 'number' && Number.isFinite(n));
+      if (!valid.length) return 0;
+      const s = valid.slice().sort((a, b) => a - b);
       const m = Math.floor(s.length / 2);
       return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
     }
@@ -821,6 +828,10 @@
         clearTimeout(state.testCPhaseTimerId);
         state.testCPhaseTimerId = null;
       }
+      if (state.testCInputLockTimerId) {
+        clearTimeout(state.testCInputLockTimerId);
+        state.testCInputLockTimerId = null;
+      }
     }
 
     // =========================================================================
@@ -858,8 +869,13 @@
 
     function buildTestCTrials(blockIdx) {
       const base = blockIdx === 0 ? TEST_C_SET1 : TEST_C_SET2;
-      const count = state.mode === 'full' ? 8 : 4;
-      return shuffle(base).slice(0, count).map(item => ({
+      let picked = base;
+      if (state.mode !== 'full') {
+        const firstAns = base.filter(x => x.answer === x.options[0]);
+        const secondAns = base.filter(x => x.answer === x.options[1]);
+        picked = [...shuffle(firstAns).slice(0, 2), ...shuffle(secondAns).slice(0, 2)];
+      }
+      return shuffle(picked).map(item => ({
         ...item,
         options: shuffle(item.options)
       }));
@@ -888,8 +904,8 @@
         desc.textContent = `短い日本語の文が次々と表示されます。制限時間（4.0秒）以内に「誤字・変換ミスがない正しい文（○）」か「誤字がある文（×）」かを、できるだけ速く正確に判定してください（本番 ${state.mode === 'full' ? 32 : 16}問）。`;
         ex.innerHTML = `
           <div class="font-bold text-slate-700 text-xs">判定の例：</div>
-          <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「熱いお茶をゆっくり飲んだ」</span><span class="font-bold text-emerald-600">→ ○ 正しい [J]</span></div>
-          <div class="flex items-center justify-between py-1"><span>「とても<u class="decoration-rose-400">厚い</u>お茶を飲んだ」</span><span class="font-bold text-rose-600">→ × 誤字あり [F]</span></div>
+          <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「窓から涼しい風が入ってきた」</span><span class="font-bold text-emerald-600">→ ○ 正しい [J]</span></div>
+          <div class="flex items-center justify-between py-1"><span>「窓から涼しい<u class="decoration-rose-400">風邪</u>が入ってきた」</span><span class="font-bold text-rose-600">→ × 誤字あり [F]</span></div>
           <p class="text-xs text-slate-500 pt-1">※ 声に出したり唇を動かしたりせず、普段通りの黙読で答えてください。</p>
         `;
       } else if (taskCode === 'B') {
@@ -900,8 +916,8 @@
         desc.textContent = `漢字2文字の熟語が表示されます。その読み方の中に「ん」または「っ（小さいツ）」が含まれるかどうかを、制限時間（3.0秒）以内に判定してください（本番 ${state.mode === 'full' ? 24 : 12}問）。`;
         ex.innerHTML = `
           <div class="font-bold text-slate-700 text-xs">判定の例：</div>
-          <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「学校（が<strong>っ</strong>こう）」「天気（て<strong>ん</strong>き）」</span><span class="font-bold text-emerald-600">→ ○ 含む [J]</span></div>
-          <div class="flex items-center justify-between py-1"><span>「学生（がくせい）」「時計（とけい）」</span><span class="font-bold text-rose-600">→ × 含まない [F]</span></div>
+          <div class="flex items-center justify-between py-1 border-b border-slate-200/70"><span>「本棚（ほ<strong>ん</strong>だな）」「日記（に<strong>っ</strong>き）」</span><span class="font-bold text-emerald-600">→ ○ 含む [J]</span></div>
+          <div class="flex items-center justify-between py-1"><span>「野菜（やさい）」「花火（はなび）」</span><span class="font-bold text-rose-600">→ × 含まない [F]</span></div>
           <p class="text-xs text-slate-500 pt-1">※ ここでも声や口は動かさず、頭の中だけで判定してください。</p>
         `;
       } else if (taskCode === 'C1' || taskCode === 'C2') {
@@ -917,7 +933,7 @@
           ex.innerHTML = `
             <div class="font-bold text-indigo-700 text-xs">重要ルール（構音抑制）：</div>
             <p class="text-xs text-slate-600">文を読んでいる途中で<strong>発声が止まらないように</strong>、小さい声で構わないのでリズム通り「1・2・3・4」を唱え続けてください。読む速さと正確さの両方を測ります。</p>
-            <div class="text-xs text-slate-500 pt-1">例：「佐藤を鈴木が呼び止めた」→ 読めたら進む → 質問「呼び止めたのは？」→ <strong>鈴木</strong></div>
+            <div class="text-xs text-slate-500 pt-1">例：「白い犬を黒い犬が追いかけた」→ 読めたら進む → 質問「追いかけたのは？」→ <strong>黒い犬</strong></div>
           `;
         } else {
           title.textContent = '指をトントン叩きながら短文理解';
@@ -925,7 +941,7 @@
           ex.innerHTML = `
             <div class="font-bold text-indigo-700 text-xs">重要ルール（対照条件）：</div>
             <p class="text-xs text-slate-600">声は出さず、リズムに合わせて指だけトントンと動かし続けてください。読む速さと正確さの両方を測ります。</p>
-            <div class="text-xs text-slate-500 pt-1">例：「青い車が赤い車に抜かれた」→ 読めたら進む → 質問「抜いたのは？」→ <strong>赤い車</strong></div>
+            <div class="text-xs text-slate-500 pt-1">例：「赤い船を青い船が追い越した」→ 読めたら進む → 質問「追い越されたのは？」→ <strong>赤い船</strong></div>
           `;
         }
       }
@@ -1099,6 +1115,7 @@
       $('testc-sentence').textContent = '＋';
       $('testc-sentence').className = 'text-3xl font-bold text-slate-300';
       state.testCPhase = 'fixation';
+      state.testCReadTimeout = false;
       state.awaitingResponse = false;
 
       // 450ms fixation -> self-paced sentence reading (12s safety cap)
@@ -1113,30 +1130,44 @@
           state.awaitingResponse = true;
 
           state.testCPhaseTimerId = setTimeout(() => {
-            if (state.testCPhase === 'sentence') advanceTestCToQuestion();
+            if (state.testCPhase === 'sentence') advanceTestCToQuestion(true);
           }, 12000);
         });
       }, 450);
     }
 
-    function advanceTestCToQuestion() {
+    function advanceTestCToQuestion(isReadTimeout = false) {
       if (state.testCPhase !== 'sentence' || !state.awaitingResponse) return;
+      state.testCPhase = 'transition';
+      state.awaitingResponse = false;
       clearTrialTimers();
-      state.testCReadRT = Math.round(performance.now() - state.testCReadStartTime);
+      state.testCReadTimeout = Boolean(isReadTimeout);
+      state.testCReadRT = state.testCReadTimeout
+        ? 12000
+        : Math.max(0, Math.round(performance.now() - state.testCReadStartTime));
       const item = state.trials[state.trialIndex];
 
       requestAnimationFrame(() => {
         $('testc-read-done-wrap').classList.add('hidden');
-        $('testc-stage-badge').textContent = '質問に答えてください';
+        $('testc-stage-badge').textContent = '質問に答えてください（まもなく選択可）';
         $('testc-sentence').textContent = '';
         $('testc-question').textContent = item.question;
         $('testc-question').classList.remove('hidden');
         $('testc-opt-left').textContent = item.options[0];
         $('testc-opt-right').textContent = item.options[1];
-        $('testc-choices').classList.remove('hidden', 'opacity-40', 'pointer-events-none');
-        state.testCPhase = 'question';
-        state.trialStartTime = performance.now();
-        state.awaitingResponse = true;
+        $('testc-choices').classList.remove('hidden');
+        $('testc-choices').classList.add('opacity-40', 'pointer-events-none');
+
+        // 280ms input lock prevents accidental double-tap / key carry-over
+        state.testCInputLockTimerId = setTimeout(() => {
+          state.testCInputLockTimerId = null;
+          if (state.currentScreen !== 'testc' || state.testCPhase !== 'transition') return;
+          $('testc-stage-badge').textContent = '質問に答えてください';
+          $('testc-choices').classList.remove('opacity-40', 'pointer-events-none');
+          state.testCPhase = 'question';
+          state.trialStartTime = performance.now();
+          state.awaitingResponse = true;
+        }, 280);
       });
     }
 
@@ -1161,6 +1192,7 @@
           answer: item.answer,
           correct,
           readRT: state.testCReadRT,
+          readTimeout: state.testCReadTimeout,
           rt: qRT
         });
       }
@@ -1195,6 +1227,7 @@
     // =========================================================================
     function renderSurvey() {
       updateGlobalProgress(90);
+      $('survey-form').reset();
       showScreen('survey');
       const container = $('survey-part-a');
       container.innerHTML = '';
@@ -1373,7 +1406,7 @@
       // --- Test A ---
       const resA = state.results.A;
       const missRate = (cond) => {
-        const sub = resA.filter(x => x.cond === cond);
+        const sub = resA.filter(x => x.cond === cond && !x.timeout && x.userSaysYes !== null);
         if (!sub.length) return 0;
         // Miss = saying "OK" (userSaysYes === true) on an error sentence
         const misses = sub.filter(x => x.userSaysYes === true).length;
@@ -1387,25 +1420,42 @@
       const hdMiss = missRate('HD');
       const nsMiss = missRate('NS');
       const udMiss = missRate('UD');
-      const homophoneEffect = ((hsMiss - nsMiss) + (hdMiss - udMiss)) / 2;
-      const aValidRTs = resA.filter(x => x.correct && x.rt >= 200).map(x => x.rt);
+      const homophoneEffect = safeFinite(((hsMiss - nsMiss) + (hdMiss - udMiss)) / 2);
+      const aValidRTs = resA.filter(x => x.correct && !x.timeout && x.rt >= 200).map(x => x.rt);
       const aMedRT = Math.round(median(aValidRTs));
 
       // --- Test B ---
       const resB = state.results.B;
       const bAcc = resB.length ? (resB.filter(x => x.correct).length / resB.length) * 100 : 0;
-      const bValidRTs = resB.filter(x => x.correct && x.rt >= 200).map(x => x.rt);
+      const bValidRTs = resB.filter(x => x.correct && !x.timeout && x.rt >= 200).map(x => x.rt);
       const bMedRT = Math.round(median(bValidRTs));
 
-      // --- Test C ---
+      // --- Test C (readRT + qRT + IES composite cost) ---
       const resAS = state.results.C_AS;
       const resTAP = state.results.C_TAP;
       const asAcc = resAS.length ? (resAS.filter(x => x.correct).length / resAS.length) * 100 : 0;
       const tapAcc = resTAP.length ? (resTAP.filter(x => x.correct).length / resTAP.length) * 100 : 0;
-      const asRT = Math.round(median(resAS.filter(x => (x.readRT || x.rt) >= 200).map(x => x.readRT || x.rt)));
-      const tapRT = Math.round(median(resTAP.filter(x => (x.readRT || x.rt) >= 200).map(x => x.readRT || x.rt)));
-      const accDrop = tapAcc - asAcc; // positive = AS hurt accuracy more than tapping
-      const rtDelayPct = tapRT > 0 ? ((asRT - tapRT) / tapRT) * 100 : 0;
+      const getValidReadRTs = (arr) => {
+        const clean = arr.filter(x => typeof x.readRT === 'number' && Number.isFinite(x.readRT) && x.readRT >= 200 && !x.readTimeout).map(x => x.readRT);
+        if (clean.length) return clean;
+        return arr.filter(x => typeof x.readRT === 'number' && Number.isFinite(x.readRT) && x.readRT >= 200).map(x => x.readRT);
+      };
+      const getValidQRTs = (arr) => {
+        const corr = arr.filter(x => x.correct && typeof x.rt === 'number' && Number.isFinite(x.rt) && x.rt >= 150).map(x => x.rt);
+        if (corr.length) return corr;
+        return arr.filter(x => typeof x.rt === 'number' && Number.isFinite(x.rt) && x.rt >= 150).map(x => x.rt);
+      };
+      const asRT = Math.round(median(getValidReadRTs(resAS)));
+      const tapRT = Math.round(median(getValidReadRTs(resTAP)));
+      const asQRT = Math.round(median(getValidQRTs(resAS)));
+      const tapQRT = Math.round(median(getValidQRTs(resTAP)));
+      const accDrop = safeFinite(tapAcc - asAcc); // positive = AS hurt accuracy more than tapping
+      const readDelayPct = tapRT > 0 ? safeFinite(((asRT - tapRT) / tapRT) * 100) : 0;
+      const qRTDelayPct = tapQRT > 0 ? safeFinite(((asQRT - tapQRT) / tapQRT) * 100) : 0;
+      const tapIES = tapQRT > 0 ? tapQRT / Math.max(tapAcc / 100, 0.25) : 0;
+      const asIES = asQRT > 0 ? asQRT / Math.max(asAcc / 100, 0.25) : 0;
+      const iesDelayPct = tapIES > 0 ? safeFinite(((asIES - tapIES) / tapIES) * 100) : 0;
+      const rtDelayPct = safeFinite(clamp(iesDelayPct, -40, 120) * 0.65 + clamp(readDelayPct, -40, 100) * 0.35);
 
       // --- Subjective Inner Voice Score (0-100) ---
       // q1 (IRV, weight 1.5), q2 (dialogic, 1.0), q3_rev (8 - q3, 0.7), q4 (auditory, 0.8)
@@ -1415,41 +1465,16 @@
       const subjScore = Math.round(clamp(((rawSubj - 4) / 24) * 100, 0, 100));
 
       // --- Objective Phonological Dependence Index (0-100) ---
-      // Component A (0-100): Homophone effect (-20% -> 0, 0% -> 35, +40% -> 100)
-      const compA = clamp(35 + homophoneEffect * 1.625, 0, 100);
-      // Component B (0-100): Kanji->Phonology accuracy (50% -> 10, 95% -> 95)
-      const compB = clamp((bAcc - 45) * 1.8, 0, 100);
-      // Component C (0-100): AS cost vs Tapping (accDrop + 0.35 * rtDelayPct)
-      const combinedCCost = accDrop + Math.max(-30, Math.min(60, rtDelayPct)) * 0.35;
-      const compC = clamp(45 + combinedCCost * 1.4, 0, 100);
-      const objScore = Math.round(compA * 0.40 + compB * 0.30 + compC * 0.30);
+      // Component A (0-100, weight 40%): Homophone effect (0pt -> 25, +40pt -> 100)
+      const compA = clamp(25 + homophoneEffect * 1.875, 0, 100);
+      // Component B (0-100, weight 15%): Kanji->Phonology accuracy (50% -> 0, 100% -> 90)
+      const compB = clamp((bAcc - 50) * 1.8, 0, 100);
+      // Component C (0-100, weight 45%): Composite IES (qRT + acc) & readRT delay (0% -> 30, +56% -> 100)
+      const compC = clamp(30 + rtDelayPct * 1.25, 0, 100);
+      const objScore = Math.round(clamp(compA * 0.40 + compB * 0.15 + compC * 0.45, 0, 100));
 
       // --- 4-Quadrant Classification ---
-      let typeTitle = '';
-      let typeBadge = '';
-      let typeTagline = '';
-      let typeDesc = '';
-      if (subjScore >= 50 && objScore >= 50) {
-        typeBadge = '第1象限 · 読み上げ派（一致）';
-        typeTitle = '🎙️ 脳内ナレーター型';
-        typeTagline = '頭の中に専属ボイスが常駐する、王道の読み上げ派';
-        typeDesc = '自分の感覚とテスト結果が見事に一致しています。文章を読むときに脳内音声（音韻ループ）をしっかり再生して意味や語順を保つタイプで、同音変換ミスや声出しブロックの影響がはっきり出ます。';
-      } else if (subjScore < 50 && objScore < 50) {
-        typeBadge = '第3象限 · 無音派（一致）';
-        typeTitle = '⚡ 視覚ダイレクト型';
-        typeTagline = '文字を音にせず意味へ直結させる、高速無音リーダー';
-        typeDesc = '感覚としてもデータ上も、音に変換せず見た目から直接意味をつかむ傾向が強いタイプです。同音異義語の変換ミスに騙されにくく、声出しブロックの影響も比較的小さめです。';
-      } else if (subjScore < 50 && objScore >= 50) {
-        typeBadge = '第2象限 · 無自覚な音韻処理';
-        typeTitle = '🕵️ 隠れラジオ型';
-        typeTagline = '無音だと思いきや、脳の奥ではしっかり音に変換しているタイプ';
-        typeDesc = '「頭の中で声は聞こえない」と感じていますが、行動データ上は音韻チャンネルがしっかり稼働しています。意識には上らない圧縮された音のコードで文章を処理している可能性が高いレアタイプです。';
-      } else {
-        typeBadge = '第4象限 · ハイブリッド切替';
-        typeTitle = '💡 冷蔵庫の電気型';
-        typeTagline = '普段は声で読むのに、いざとなれば無音にも切り替えられる柔軟派';
-        typeDesc = '普段は「頭の中で喋っている」と感じていますが、高速判定や音声封鎖下では視覚ルートへ上手に切り替えられています。意識を向けた瞬間だけ脳内音声が点灯する「冷蔵庫の電気」現象が起きやすいタイプです。';
-      }
+      const { typeBadge, typeTitle, typeTagline, typeDesc } = classifyType(subjScore, objScore);
 
       state.summary = {
         timestamp: new Date().toISOString(),
@@ -1464,13 +1489,13 @@
         typeDesc,
         testA: { okAcc, hsMiss, hdMiss, nsMiss, udMiss, homophoneEffect, medRT: aMedRT },
         testB: { acc: bAcc, medRT: bMedRT },
-        testC: { asAcc, tapAcc, accDrop, asRT, tapRT, rtDelayPct },
+        testC: { asAcc, tapAcc, accDrop, asRT, tapRT, asQRT, tapQRT, readDelayPct, qRTDelayPct, iesDelayPct, rtDelayPct },
         survey: state.survey
       };
 
       saveHistory(state.summary);
-      renderResultsUI();
       showScreen('results');
+      renderResultsUI();
       submitResultToCollector({ summary: state.summary, trials: state.results });
     }
 
@@ -1489,7 +1514,7 @@
       const warn = $('res-warning-banner');
       if (s.survey.q6 > 0) {
         warn.classList.remove('hidden');
-        warn.innerHTML = `<strong>補足メモ：</strong>TEST A・B中に「声出し／口パクがあった」と回答されました。先行研究（Nedergaard &amp; Lupyan, 2024）では外言を使うと無音派と読み上げ派の差が埋まることが知られているため、客観スコアはやや高めに補正されている可能性があります。`;
+        warn.innerHTML = `<strong>補足メモ：</strong>TEST A・B中に「声出し／口パクがあった」と回答されました。先行研究（Nedergaard &amp; Lupyan, 2024）では外言を使うと無音派と読み上げ派の差が埋まることが知られているため、実際の客観スコアがやや高めに計測されている可能性があります。`;
       } else {
         warn.classList.add('hidden');
       }
@@ -1514,9 +1539,9 @@
 
       $('res-c-cost').textContent = `${sign(s.testC.rtDelayPct)}%`;
       $('res-c-breakdown').innerHTML = `
-        <div class="flex justify-between"><span>指タップ 読解時間 / 正答率</span><span class="font-mono font-semibold">${s.testC.tapRT}ms / ${s.testC.tapAcc.toFixed(0)}%</span></div>
-        <div class="flex justify-between"><span>声出し 読解時間 / 正答率</span><span class="font-mono font-semibold">${s.testC.asRT}ms / ${s.testC.asAcc.toFixed(0)}%</span></div>
-        <div class="flex justify-between"><span>正答率の低下幅</span><span class="font-mono font-semibold">${sign(s.testC.accDrop)} pt</span></div>
+        <div class="flex justify-between"><span>指タップ 読解 / 質問RT / 正答</span><span class="font-mono font-semibold">${s.testC.tapRT}ms / ${s.testC.tapQRT}ms / ${s.testC.tapAcc.toFixed(0)}%</span></div>
+        <div class="flex justify-between"><span>声出し 読解 / 質問RT / 正答</span><span class="font-mono font-semibold">${s.testC.asRT}ms / ${s.testC.asQRT}ms / ${s.testC.asAcc.toFixed(0)}%</span></div>
+        <div class="flex justify-between"><span>正答率の低下幅（タップ−声出し）</span><span class="font-mono font-semibold">${sign(s.testC.accDrop)} pt</span></div>
       `;
 
       // Universal Share Text (with personal result link #r=...)
@@ -1536,6 +1561,13 @@
     }
 
     function renderQuadrantChart(xVal, yVal, canvasId = 'quadrant-chart', primaryLabel = 'あなた') {
+      if (typeof Chart === 'undefined') {
+        const canvas = $(canvasId);
+        if (canvas && canvas.parentElement) {
+          canvas.parentElement.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-slate-200 p-4 text-center">グラフ描画ライブラリを読み込めませんでした（スコアの数値自体は正常に計算されています）</div>';
+        }
+        return;
+      }
       const isSharedCanvas = canvasId === 'shared-quadrant-chart';
       if (isSharedCanvas && state.sharedChartInstance) {
         state.sharedChartInstance.destroy();
@@ -1653,7 +1685,10 @@
     function loadHistory() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(item => item && typeof item === 'object');
       } catch (_) {
         return [];
       }
@@ -1684,22 +1719,43 @@
         return;
       }
       card.classList.remove('hidden');
-      container.innerHTML = list.map(item => {
+      container.textContent = '';
+      list.forEach(item => {
         const dt = new Date(item.timestamp);
-        const dateStr = `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-        return `
-          <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-            <div>
-              <span class="font-bold text-slate-800">${item.nickname}</span>
-              <span class="text-slate-400 ml-1.5">${dateStr}</span>
-              <div class="text-indigo-700 font-medium mt-0.5">${item.typeTitle}</div>
-            </div>
-            <div class="text-right font-mono text-slate-600 shrink-0">
-              <div>主観 ${item.subjScore}</div>
-              <div>客観 ${item.objScore}</div>
-            </div>
-          </div>`;
-      }).join('');
+        const dateStr = Number.isNaN(dt.getTime())
+          ? ''
+          : `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between text-xs p-2.5 rounded-xl bg-slate-50 border border-slate-100';
+
+        const left = document.createElement('div');
+        const nameEl = document.createElement('span');
+        nameEl.className = 'font-bold text-slate-800';
+        nameEl.textContent = String(item.nickname || 'ゲスト');
+        const dateEl = document.createElement('span');
+        dateEl.className = 'text-slate-400 ml-1.5';
+        dateEl.textContent = dateStr;
+        const typeEl = document.createElement('div');
+        typeEl.className = 'text-indigo-700 font-medium mt-0.5';
+        typeEl.textContent = String(item.typeTitle || '');
+        left.appendChild(nameEl);
+        left.appendChild(dateEl);
+        left.appendChild(typeEl);
+
+        const right = document.createElement('div');
+        right.className = 'text-right font-mono text-slate-600 shrink-0';
+        const subjEl = document.createElement('div');
+        subjEl.textContent = `主観 ${safeFinite(Number(item.subjScore), 0)}`;
+        const objEl = document.createElement('div');
+        objEl.textContent = `客観 ${safeFinite(Number(item.objScore), 0)}`;
+        right.appendChild(subjEl);
+        right.appendChild(objEl);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        container.appendChild(row);
+      });
     }
 
     function copyDiscordText() {
@@ -1714,17 +1770,26 @@
     function fallbackCopy(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
       try {
-        document.execCommand('copy');
-        showToast('結果とURLをコピーしました！');
+        ta.setSelectionRange(0, text.length);
+      } catch (_) {}
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
       } catch (_) {
-        showToast('コピーに失敗しました。手動で選択してください。');
+        ok = false;
       }
       document.body.removeChild(ta);
+      if (ok) {
+        showToast('結果とURLをコピーしました！');
+      } else {
+        showToast('コピーに失敗しました。下の枠内を手動で選択してコピーしてください。');
+      }
     }
 
     function downloadFile(content, filename, mime) {
@@ -1755,7 +1820,7 @@
           body: JSON.stringify(payload)
         });
         badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700';
-        badge.textContent = '集計シートへ自動記録済み';
+        badge.textContent = '集計シートへ送信済み（通信完了）';
       } catch (_) {
         badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700';
         badge.textContent = '自動送信失敗（JSON/CSVで保存可）';
@@ -1772,8 +1837,8 @@
       const rows = [['task', 'condition', 'stimulus', 'correct', 'read_rt_ms', 'rt_ms', 'timeout']];
       state.results.A.forEach(r => rows.push(['A', r.cond, `"${r.text}"`, r.correct ? 1 : 0, '', r.rt, r.timeout ? 1 : 0]));
       state.results.B.forEach(r => rows.push(['B', r.hasTarget ? 'YES' : 'NO', `"${r.word}"`, r.correct ? 1 : 0, '', r.rt, r.timeout ? 1 : 0]));
-      state.results.C_AS.forEach(r => rows.push(['C', 'AS', `"${r.sentence}"`, r.correct ? 1 : 0, r.readRT || '', r.rt, 0]));
-      state.results.C_TAP.forEach(r => rows.push(['C', 'TAP', `"${r.sentence}"`, r.correct ? 1 : 0, r.readRT || '', r.rt, 0]));
+      state.results.C_AS.forEach(r => rows.push(['C', 'AS', `"${r.sentence}"`, r.correct ? 1 : 0, typeof r.readRT === 'number' ? r.readRT : '', r.rt, r.readTimeout ? 1 : 0]));
+      state.results.C_TAP.forEach(r => rows.push(['C', 'TAP', `"${r.sentence}"`, r.correct ? 1 : 0, typeof r.readRT === 'number' ? r.readRT : '', r.rt, r.readTimeout ? 1 : 0]));
       const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
       downloadFile(csv, `inner_voice_${Date.now()}.csv`, 'text/csv;charset=utf-8');
       showToast('CSVを出力しました');
@@ -1788,7 +1853,7 @@
 
     $('btn-resp-left').addEventListener('click', () => handleResponseAB(false));
     $('btn-resp-right').addEventListener('click', () => handleResponseAB(true));
-    $('btn-testc-read-done').addEventListener('click', advanceTestCToQuestion);
+    $('btn-testc-read-done').addEventListener('click', () => advanceTestCToQuestion(false));
     $('btn-testc-left').addEventListener('click', () => handleResponseC(0));
     $('btn-testc-right').addEventListener('click', () => handleResponseC(1));
 
@@ -1804,6 +1869,8 @@
     $('btn-restart').addEventListener('click', () => {
       clearTrialTimers();
       stopMetronome();
+      state.comparedFriend = null;
+      $('survey-form').reset();
       showScreen('home');
     });
 
@@ -1823,6 +1890,10 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.repeat) return;
+      if (!$('science-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') toggleModal(false);
+        return;
+      }
       if (state.currentScreen === 'trial' && state.awaitingResponse) {
         if (e.key === 'f' || e.key === 'F' || e.key === 'ArrowLeft') {
           e.preventDefault();
@@ -1834,7 +1905,7 @@
       } else if (state.currentScreen === 'testc' && state.awaitingResponse) {
         if (state.testCPhase === 'sentence' && (e.key === ' ' || e.key === 'Enter')) {
           e.preventDefault();
-          advanceTestCToQuestion();
+          advanceTestCToQuestion(false);
         } else if (state.testCPhase === 'question') {
           if (e.key === 'f' || e.key === 'F' || e.key === 'ArrowLeft') {
             e.preventDefault();
@@ -1854,7 +1925,7 @@
 
     // Init
     measureFPS();
-    renderHistory();
+    try { renderHistory(); } catch (_) {}
     if (window.location.hash && window.location.hash.includes('r=')) {
       const friend = decodeSharePayload(window.location.hash);
       if (friend) {
