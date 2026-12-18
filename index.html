@@ -507,7 +507,7 @@
       <div class="text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed">
         <p><strong>TEST A（同音異義語トラップ）</strong>：浅野・横澤 (2004, 2005) および Sakuma et al. (1998) に基づく2×2統制設計。「同音・視覚類似」「同音・視覚非類似」「非同音・視覚類似」「無関係誤字」を比較し、視覚的見落としを差し引いた純粋な音韻干渉を抽出します。</p>
         <p><strong>TEST B（漢字→音韻変換）</strong>：Nedergaard &amp; Lupyan (2024, <em>Psychological Science</em>) の無内言（Anendophasia）研究で最も群間差が出た視覚→音韻判断の日本語版。字面からは判別できない「ん／っ」の有無を時間制限下で判定します。</p>
-        <p><strong>TEST C（構音抑制 vs 指タッピング）</strong>：稲継 (2022) および Baddeley et al. (1981) に基づく二重課題法。120 BPM の「1・2・3・4」唱和と指タッピングの差分をとることで、一般的な注意負荷を除いた純粋な音韻ループ依存度を測ります。</p>
+        <p><strong>TEST C（構音抑制 vs 指タッピング）</strong>：稲継・日髙 (2022) および Baddeley et al. (1981) に基づく二重課題法。120 BPM の「1・2・3・4」唱和と指タッピングの差分をとることで、一般的な注意負荷を除いた純粋な音韻ループ依存度を測ります。</p>
         <p><strong>事後アンケート</strong>：テスト前に「脳内音声の有無」を聞くとプライミング（冷蔵庫の電気現象）が起きるため、あえて全テスト終了後に配置しています。</p>
       </div>
       <div class="pt-2 flex justify-end">
@@ -544,10 +544,10 @@
     const TEST_A_POOL = [
       // HS: Homophone + Visually Similar (8)
       { text: '近所の人はみんな新設だった', isCorrect: false, cond: 'HS', target: '新設(正:親切)' },
-      { text: '休日に華族みんなで出かけた', isCorrect: false, cond: 'HS', target: '華族(正:家族)' },
+      { text: '玄関の証明をつけて靴を脱ぐ', isCorrect: false, cond: 'HS', target: '証明(正:照明)' },
       { text: '皿の上のごはんを前部食べた', isCorrect: false, cond: 'HS', target: '前部(正:全部)' },
       { text: '呼ばれて大きな声で変事をした', isCorrect: false, cond: 'HS', target: '変事(正:返事)' },
-      { text: '昨日あったことは本島の話だ', isCorrect: false, cond: 'HS', target: '本島(正:本当)' },
+      { text: '工場で大きな機会を動かした', isCorrect: false, cond: 'HS', target: '機会(正:機械)' },
       { text: '教室で先制にノートを見せた', isCorrect: false, cond: 'HS', target: '先制(正:先生)' },
       { text: '今日は不通どおり七時に起きた', isCorrect: false, cond: 'HS', target: '不通(正:普通)' },
       { text: '時分の部屋は毎日きれいにする', isCorrect: false, cond: 'HS', target: '時分(正:自分)' },
@@ -556,7 +556,7 @@
       { text: 'ビルの怪談を三階まで上った', isCorrect: false, cond: 'HD', target: '怪談(正:階段)' },
       { text: '晴れた日に外で選択物を干した', isCorrect: false, cond: 'HD', target: '選択(正:洗濯)' },
       { text: '夜中に大きな自信で家が揺れた', isCorrect: false, cond: 'HD', target: '自信(正:地震)' },
-      { text: '弟意外の全員が食卓に集まった', isCorrect: false, cond: 'HD', target: '意外(正:以外)' },
+      { text: '冷凍庫から肉を出して回答した', isCorrect: false, cond: 'HD', target: '回答(正:解凍)' },
       { text: '約束の次官より五分早く着いた', isCorrect: false, cond: 'HD', target: '次官(正:時間)' },
       { text: '店の前で児童ドアが急に開いた', isCorrect: false, cond: 'HD', target: '児童(正:自動)' },
       { text: '明日の転機をテレビで調べた', isCorrect: false, cond: 'HD', target: '転機(正:天気)' },
@@ -600,11 +600,11 @@
       { text: '朝のうちに宿題を終わらせた', isCorrect: true, cond: 'OK', target: '' },
       { text: 'カバンの中から鍵を取り出す', isCorrect: true, cond: 'OK', target: '' },
       { text: '運動会でリレーの選手になった', isCorrect: true, cond: 'OK', target: '' },
-      { text: '秋になると山の葉が赤くなる', isCorrect: true, cond: 'OK', target: '' },
+      { text: '秋になると木の葉が赤くなる', isCorrect: true, cond: 'OK', target: '' },
       { text: '動物が好きで図鑑をよく見る', isCorrect: true, cond: 'OK', target: '' },
       { text: '寒い夜に熱いうどんを食べた', isCorrect: true, cond: 'OK', target: '' },
       { text: '日曜の朝に部屋の掃除をする', isCorrect: true, cond: 'OK', target: '' },
-      { text: '白い猫が日向で眠っている', isCorrect: true, cond: 'OK', target: '' },
+      { text: '白い猫が窓辺で眠っている', isCorrect: true, cond: 'OK', target: '' },
       { text: '大きな声で朝のあいさつをした', isCorrect: true, cond: 'OK', target: '' },
       { text: '友人の誕生日にケーキを食べた', isCorrect: true, cond: 'OK', target: '' },
       { text: '春になって庭の草が伸びた', isCorrect: true, cond: 'OK', target: '' },
@@ -625,14 +625,14 @@
     const TEST_B_POOL = [
       // YES (24: 12 ん + 12 っ, single occurrence only)
       { word: '天気', reading: 'てんき', hasTarget: true },
-      { word: '電話', reading: 'でんわ', hasTarget: true },
+      { word: '時間', reading: 'じかん', hasTarget: true },
       { word: '散歩', reading: 'さんぽ', hasTarget: true },
-      { word: '運動', reading: 'うんどう', hasTarget: true },
-      { word: '勉強', reading: 'べんきょう', hasTarget: true },
+      { word: '写真', reading: 'しゃしん', hasTarget: true },
+      { word: '意見', reading: 'いけん', hasTarget: true },
       { word: '漢字', reading: 'かんじ', hasTarget: true },
       { word: '弁当', reading: 'べんとう', hasTarget: true },
       { word: '神社', reading: 'じんじゃ', hasTarget: true },
-      { word: '信号', reading: 'しんごう', hasTarget: true },
+      { word: '危険', reading: 'きけん', hasTarget: true },
       { word: '銀行', reading: 'ぎんこう', hasTarget: true },
       { word: '公園', reading: 'こうえん', hasTarget: true },
       { word: '階段', reading: 'かいだん', hasTarget: true },
@@ -697,7 +697,7 @@
       { sentence: '太田が三浦を紹介した', question: '紹介したのは？', options: ['太田', '三浦'], answer: '太田', wordOrder: 'SOV' },
       { sentence: '岡本が松田を待ち受けた', question: '待ち受けたのは？', options: ['岡本', '松田'], answer: '岡本', wordOrder: 'SOV' },
       { sentence: '石井が前田を連れてきた', question: '連れてきたのは？', options: ['石井', '前田'], answer: '石井', wordOrder: 'SOV' },
-      { sentence: '中川が小川を引っ張った', question: '引っ張ったのは？', options: ['中川', '小川'], answer: '中川', wordOrder: 'SOV' }
+      { sentence: '中川が金子を引っ張った', question: '引っ張ったのは？', options: ['中川', '金子'], answer: '中川', wordOrder: 'SOV' }
     ];
 
     const TEST_C_OSV_POOL = [
@@ -709,14 +709,14 @@
       { sentence: '大野を武田が追い返した', question: '追い返したのは？', options: ['大野', '武田'], answer: '武田', wordOrder: 'OSV' },
       { sentence: '村田を桜井が取材した', question: '取材したのは？', options: ['村田', '桜井'], answer: '桜井', wordOrder: 'OSV' },
       { sentence: '酒井を丸山が指導した', question: '指導したのは？', options: ['酒井', '丸山'], answer: '丸山', wordOrder: 'OSV' },
-      { sentence: '新井を谷口が注意した', question: '注意したのは？', options: ['新井', '谷口'], answer: '谷口', wordOrder: 'OSV' },
+      { sentence: '新井を谷口が評価した', question: '評価したのは？', options: ['新井', '谷口'], answer: '谷口', wordOrder: 'OSV' },
       { sentence: '野口を松井が指名した', question: '指名したのは？', options: ['野口', '松井'], answer: '松井', wordOrder: 'OSV' },
       { sentence: '大塚を柴田が祝福した', question: '祝福したのは？', options: ['大塚', '柴田'], answer: '柴田', wordOrder: 'OSV' },
       { sentence: '菊田を菅原が歓迎した', question: '歓迎したのは？', options: ['菊田', '菅原'], answer: '菅原', wordOrder: 'OSV' },
       { sentence: '今井を高田が救助した', question: '救助したのは？', options: ['今井', '高田'], answer: '高田', wordOrder: 'OSV' },
       { sentence: '工藤を土屋が診察した', question: '診察したのは？', options: ['工藤', '土屋'], answer: '土屋', wordOrder: 'OSV' },
       { sentence: '平田を佐野が推薦した', question: '推薦したのは？', options: ['平田', '佐野'], answer: '佐野', wordOrder: 'OSV' },
-      { sentence: '星野を荒木が見届けた', question: '見届けたのは？', options: ['星野', '荒木'], answer: '荒木', wordOrder: 'OSV' }
+      { sentence: '星野を荒木が呼び出した', question: '呼び出したのは？', options: ['星野', '荒木'], answer: '荒木', wordOrder: 'OSV' }
     ];
 
     const SURVEY_PART_A_ITEMS = [
@@ -959,10 +959,12 @@
     }
 
     function buildTestBTrials() {
-      const nPerSide = state.mode === 'full' ? 12 : 6;
-      const yes = shuffle(TEST_B_POOL.filter(x => x.hasTarget)).slice(0, nPerSide);
-      const no = shuffle(TEST_B_POOL.filter(x => !x.hasTarget)).slice(0, nPerSide);
-      return shuffle([...yes, ...no]);
+      const nSub = state.mode === 'full' ? 6 : 3;
+      const nNo = state.mode === 'full' ? 12 : 6;
+      const yesN = shuffle(TEST_B_POOL.filter(x => x.hasTarget && x.reading.includes('ん'))).slice(0, nSub);
+      const yesTsu = shuffle(TEST_B_POOL.filter(x => x.hasTarget && x.reading.includes('っ'))).slice(0, nSub);
+      const no = shuffle(TEST_B_POOL.filter(x => !x.hasTarget)).slice(0, nNo);
+      return shuffle([...yesN, ...yesTsu, ...no]);
     }
 
     function buildTestCTrials(blockIdx) {
@@ -1038,13 +1040,15 @@
         const progressMap = { C1: 60, C2: 68, C3: 76, C4: 84 };
         const nTrials = state.mode === 'full' ? 4 : 2;
         const isFirstRunOfCond = blockIdx < 2;
+        const isSameAsPrev = blockIdx > 0 && state.testCOrder[blockIdx] === state.testCOrder[blockIdx - 1];
+        const introPrefix = blockIdx === 0 ? '' : (isSameAsPrev ? '引き続き同じ条件で、' : '今度は');
         updateGlobalProgress(progressMap[taskCode]);
         badge.textContent = `TEST C — ブロック ${blockIdx + 1} / 4`;
         step.textContent = 'ステップ 3 / 4';
 
         if (condType === 'AS') {
           title.textContent = '「1・2・3・4」と唱えながら短文理解';
-          desc.textContent = `${isFirstRunOfCond && blockIdx === 0 ? '' : '今度は'}画面のメトロノーム（120 BPM）に合わせて、声に出して「1・2・3・4…」と一定ペースで唱え続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース）。`;
+          desc.textContent = `${introPrefix}画面のメトロノーム（120 BPM）に合わせて、声に出して「1・2・3・4…」と一定ペースで唱え続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース）。`;
           ex.innerHTML = `
             <div class="font-bold text-indigo-700 text-xs">重要ルール（構音抑制）：</div>
             <p class="text-xs text-slate-600">文を読んでいる途中で<strong>発声が止まらないように</strong>、小さい声で構わないのでリズム通り「1・2・3・4」を唱え続けてください。<strong>質問が出たら手と声を止めて答えてください。</strong></p>
@@ -1052,7 +1056,7 @@
           `;
         } else {
           title.textContent = '指をトントン叩きながら短文理解';
-          desc.textContent = `${isFirstRunOfCond && blockIdx === 0 ? '' : '今度は'}口を閉じたまま、画面のメトロノーム（120 BPM）に合わせて空いている指で机（または太もも）をトントンと叩き続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース）。`;
+          desc.textContent = `${introPrefix}口を閉じたまま、画面のメトロノーム（120 BPM）に合わせて空いている指で机（または太もも）をトントンと叩き続けながら短文を読み、意味がわかったらすぐに「読めた」を押して質問に答えてください（本番 ${nTrials}問・自己ペース）。`;
           ex.innerHTML = `
             <div class="font-bold text-indigo-700 text-xs">重要ルール（対照条件）：</div>
             <p class="text-xs text-slate-600">声は出さず、リズムに合わせて指だけトントンと動かし続けてください。<strong>質問が出たら手と声を止めて答えてください。</strong></p>
@@ -1254,7 +1258,7 @@
       state.testCReadTimeout = false;
       state.awaitingResponse = false;
 
-      // 450ms fixation -> self-paced sentence reading (12s safety cap)
+      // 1000ms fixation (2 beats at 120 BPM) -> self-paced sentence reading (12s safety cap)
       state.testCPhaseTimerId = setTimeout(() => {
         requestAnimationFrame(() => {
           $('testc-stage-badge').textContent = 'リズムを止めずに読み、理解できたら「読めた」を押してください';
@@ -1269,7 +1273,7 @@
             if (state.testCPhase === 'sentence') advanceTestCToQuestion(true);
           }, 12000);
         });
-      }, 450);
+      }, 1000);
     }
 
     function advanceTestCToQuestion(isReadTimeout = false) {
@@ -1592,7 +1596,9 @@
       const bMedRT = Math.round(median(bValidRTs));
       const baseRT = aOkMedRT > 0 ? aOkMedRT : aMedRT;
       const bIES = bMedRT > 0 ? bMedRT / Math.max(bAcc / 100, 0.25) : 0;
-      const bRelRatio = (baseRT > 0 && bIES > 0) ? safeFinite(bIES / baseRT, 1.0) : 1.0;
+      const bRelRatio = (bMedRT === 0 && resB.length > 0)
+        ? 1.15
+        : ((baseRT > 0 && bIES > 0) ? safeFinite(bIES / baseRT, 1.0) : 1.0);
 
       // --- Test C (readRT + qRT + IES composite cost, OSV-weighted when available) ---
       const resAS = state.results.C_AS;
@@ -2044,6 +2050,7 @@
     $('btn-toggle-beep').addEventListener('click', () => {
       state.beepEnabled = !state.beepEnabled;
       $('btn-toggle-beep').textContent = `クリック音: ${state.beepEnabled ? 'ON' : 'OFF'}`;
+      $('btn-toggle-beep').blur();
     });
 
     $('survey-form').addEventListener('submit', handleSurveySubmit);
