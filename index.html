@@ -340,7 +340,8 @@
 
         <!-- Two Key Scores -->
         <div class="grid grid-cols-2 gap-3 pt-2">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div data-metric-card="subj" data-metric-scope="res" role="button" tabindex="0" aria-expanded="false" class="relative p-4 pr-7 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+            <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full bg-slate-200/80 text-slate-500 text-[10px] font-bold flex items-center justify-center leading-none">?</span>
             <div class="text-xs font-semibold text-slate-500">主観的・脳内音声スコア</div>
             <div class="flex items-baseline gap-1 mt-1">
               <span id="res-subj-score" class="text-3xl font-bold text-indigo-600">0</span>
@@ -348,7 +349,8 @@
             </div>
             <div class="text-[11px] text-slate-500 mt-1">日常の読み上げ・対話の自覚度</div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div data-metric-card="obj" data-metric-scope="res" role="button" tabindex="0" aria-expanded="false" class="relative p-4 pr-7 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+            <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full bg-slate-200/80 text-slate-500 text-[10px] font-bold flex items-center justify-center leading-none">?</span>
             <div class="text-xs font-semibold text-slate-500">客観的・音韻依存インデックス</div>
             <div class="flex items-baseline gap-1 mt-1">
               <span id="res-obj-score" class="text-3xl font-bold text-emerald-600">0</span>
@@ -357,6 +359,7 @@
             <div class="text-[11px] text-slate-500 mt-1">3課題の行動データから算出</div>
           </div>
         </div>
+        <div id="res-score-explainer" class="hidden rounded-xl bg-slate-50 border border-indigo-200 p-4 space-y-1.5 text-left"></div>
         <p class="text-xs text-slate-500 leading-relaxed">※ 点数に良い・悪いはありません。高いほど「音で読む傾向」、低いほど「見た目で読む傾向」が強いことを表します。</p>
         <div id="res-type-hacks" class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-4 space-y-2"></div>
       </div>
@@ -374,25 +377,29 @@
 
       <!-- Detailed Metrics per Task -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
+        <div data-metric-card="testA" data-metric-scope="res" role="button" tabindex="0" aria-expanded="false" class="relative bg-white rounded-2xl border border-slate-200 p-5 pr-8 space-y-2.5 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+          <span aria-hidden="true" class="absolute top-3 right-3 w-4 h-4 rounded-full bg-slate-200/80 text-slate-500 text-[10px] font-bold flex items-center justify-center leading-none">?</span>
           <div class="text-xs font-bold text-indigo-600">TEST A：同音異義語トラップ</div>
           <div class="text-2xl font-bold text-slate-900" id="res-a-effect">—</div>
           <div class="text-xs text-slate-500">純粋な同音見落とし効果（同音−統制）</div>
           <div id="res-a-breakdown" class="pt-2 border-t border-slate-100 text-xs space-y-1 text-slate-600"></div>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
+        <div data-metric-card="testB" data-metric-scope="res" role="button" tabindex="0" aria-expanded="false" class="relative bg-white rounded-2xl border border-slate-200 p-5 pr-8 space-y-2.5 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+          <span aria-hidden="true" class="absolute top-3 right-3 w-4 h-4 rounded-full bg-slate-200/80 text-slate-500 text-[10px] font-bold flex items-center justify-center leading-none">?</span>
           <div class="text-xs font-bold text-indigo-600">TEST B：漢字→音韻変換</div>
           <div class="text-2xl font-bold text-slate-900" id="res-b-acc">—</div>
           <div class="text-xs text-slate-500">制限時間内の正答率</div>
           <div id="res-b-breakdown" class="pt-2 border-t border-slate-100 text-xs space-y-1 text-slate-600"></div>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
+        <div data-metric-card="testC" data-metric-scope="res" role="button" tabindex="0" aria-expanded="false" class="relative bg-white rounded-2xl border border-slate-200 p-5 pr-8 space-y-2.5 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+          <span aria-hidden="true" class="absolute top-3 right-3 w-4 h-4 rounded-full bg-slate-200/80 text-slate-500 text-[10px] font-bold flex items-center justify-center leading-none">?</span>
           <div class="text-xs font-bold text-indigo-600">TEST C：構音抑制コスト</div>
           <div class="text-2xl font-bold text-slate-900" id="res-c-cost">—</div>
           <div class="text-xs text-slate-500">指タップ比での声出し時パフォーマンス低下</div>
           <div id="res-c-breakdown" class="pt-2 border-t border-slate-100 text-xs space-y-1 text-slate-600"></div>
         </div>
       </div>
+      <div id="res-task-explainer" class="hidden rounded-xl bg-white border border-indigo-200 p-4 space-y-1.5 text-left shadow-sm"></div>
 
       <!-- Simple Share Section -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
@@ -453,14 +460,16 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div data-metric-card="subj" data-metric-scope="shared" role="button" tabindex="0" aria-expanded="false" class="relative p-4 pr-7 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+            <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full bg-slate-200/80 text-slate-500 text-[10px] font-bold flex items-center justify-center leading-none">?</span>
             <div class="text-xs font-semibold text-slate-500">主観的・脳内音声スコア</div>
             <div class="flex items-baseline gap-1 mt-1">
               <span id="shared-subj" class="text-3xl font-bold text-indigo-600">0</span>
               <span class="text-xs text-slate-400">/ 100</span>
             </div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div data-metric-card="obj" data-metric-scope="shared" role="button" tabindex="0" aria-expanded="false" class="relative p-4 pr-7 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+            <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full bg-slate-200/80 text-slate-500 text-[10px] font-bold flex items-center justify-center leading-none">?</span>
             <div class="text-xs font-semibold text-slate-500">客観的・音韻依存インデックス</div>
             <div class="flex items-baseline gap-1 mt-1">
               <span id="shared-obj" class="text-3xl font-bold text-emerald-600">0</span>
@@ -470,6 +479,8 @@
         </div>
 
         <div id="shared-mini-stats" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+
+        <div id="shared-metric-explainer" class="hidden rounded-xl bg-slate-50 border border-indigo-200 p-4 space-y-1.5 text-left"></div>
 
         <div id="shared-type-hacks" class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-4 space-y-2"></div>
 
@@ -1573,6 +1584,96 @@
       }
     }
 
+    const METRIC_EXPLANATIONS = {
+      subj: {
+        title: '主観的・脳内音声スコア（0〜100）',
+        body: '事後アンケートから算出した「自分でどれくらい頭の中に声が聞こえていると感じているか」のスコアです。50以上が読み上げ自覚あり（点数に良い・悪いはありません）。'
+      },
+      obj: {
+        title: '客観的・音韻依存インデックス（0〜100）',
+        body: '3つの行動テスト（TEST A 40%・TEST B 15%・TEST C 45%）から測った「実際に脳が音を使って読んでいる度合い」です。50以上が音韻依存寄りです。'
+      },
+      testA: {
+        title: '変換ミストラップ（TEST A・+pt）',
+        body: '見た目が似た誤字より「同じ音の誤字（同音異義語）」をどれだけ見逃しやすいかの差です。＋が大きいほど、頭の中で音に変換して読んでいるサインです。'
+      },
+      testB: {
+        title: '漢字サウンド変換（TEST B・%）',
+        body: '漢字の読みに「ん」「っ」が入るかを1.8秒以内で瞬時に判定できた正答率です（総合スコア計算では反応スピードの基準比も加味しています）。'
+      },
+      testC: {
+        title: '声出し負荷（TEST C・%）',
+        body: '「1・2・3・4」と声に出しながら読んだとき、指トントンと比べてどれだけ邪魔されたかを示します。＋が大きいほど音声回路への依存が強く、0付近やマイナスは声出しに邪魔されにくい傾向です。'
+      }
+    };
+
+    const activeMetricByScope = { res: null, shared: null };
+
+    function renderExplainerBox(boxId, key, scope) {
+      const box = $(boxId);
+      if (!box) return;
+      box.textContent = '';
+      const info = key ? METRIC_EXPLANATIONS[key] : null;
+      if (!info) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const header = document.createElement('div');
+      header.className = 'flex items-start justify-between gap-2';
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'text-xs font-bold text-indigo-800';
+      titleEl.textContent = info.title;
+      header.appendChild(titleEl);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'px-1.5 py-0.5 text-slate-400 hover:text-slate-700 text-sm leading-none shrink-0';
+      closeBtn.setAttribute('aria-label', '解説を閉じる');
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', () => closeMetricExplainer(scope));
+      header.appendChild(closeBtn);
+
+      const bodyEl = document.createElement('p');
+      bodyEl.className = 'text-xs text-slate-600 leading-relaxed';
+      bodyEl.textContent = info.body;
+
+      box.appendChild(header);
+      box.appendChild(bodyEl);
+      box.classList.remove('hidden');
+    }
+
+    function syncMetricExplainerUI(scope) {
+      const activeKey = activeMetricByScope[scope] || null;
+      document.querySelectorAll(`[data-metric-scope="${scope}"]`).forEach((card) => {
+        const isSelected = Boolean(activeKey && card.dataset.metricCard === activeKey);
+        card.setAttribute('aria-expanded', isSelected ? 'true' : 'false');
+        card.classList.toggle('ring-2', isSelected);
+        card.classList.toggle('ring-indigo-300', isSelected);
+      });
+
+      if (scope === 'shared') {
+        renderExplainerBox('shared-metric-explainer', activeKey, 'shared');
+      } else if (scope === 'res') {
+        const isTopScore = activeKey === 'subj' || activeKey === 'obj';
+        const isTaskMetric = activeKey === 'testA' || activeKey === 'testB' || activeKey === 'testC';
+        renderExplainerBox('res-score-explainer', isTopScore ? activeKey : null, 'res');
+        renderExplainerBox('res-task-explainer', isTaskMetric ? activeKey : null, 'res');
+      }
+    }
+
+    function closeMetricExplainer(scope) {
+      activeMetricByScope[scope] = null;
+      syncMetricExplainerUI(scope);
+    }
+
+    function toggleMetricExplainer(scope, key) {
+      if (!METRIC_EXPLANATIONS[key]) return;
+      activeMetricByScope[scope] = activeMetricByScope[scope] === key ? null : key;
+      syncMetricExplainerUI(scope);
+    }
+
     function renderSharedFriendView(friend) {
       state.comparedFriend = friend;
       const cls = classifyType(friend.subjScore, friend.objScore);
@@ -1588,20 +1689,24 @@
       renderTypeHacks('shared-type-hacks', cls.hacks);
 
       $('shared-mini-stats').innerHTML = `
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div data-metric-card="testA" data-metric-scope="shared" role="button" tabindex="0" aria-expanded="false" class="relative p-2.5 pt-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+          <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full bg-slate-200/80 text-slate-500 text-[9px] font-bold flex items-center justify-center leading-none">?</span>
           <div class="text-slate-500">変換ミストラップ</div>
           <div class="font-mono font-bold text-slate-800 text-sm mt-0.5">${sign(friend.a)}pt</div>
         </div>
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div data-metric-card="testB" data-metric-scope="shared" role="button" tabindex="0" aria-expanded="false" class="relative p-2.5 pt-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+          <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full bg-slate-200/80 text-slate-500 text-[9px] font-bold flex items-center justify-center leading-none">?</span>
           <div class="text-slate-500">漢字サウンド変換</div>
           <div class="font-mono font-bold text-slate-800 text-sm mt-0.5">${friend.b.toFixed(0)}%</div>
         </div>
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div data-metric-card="testC" data-metric-scope="shared" role="button" tabindex="0" aria-expanded="false" class="relative p-2.5 pt-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer transition hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+          <span aria-hidden="true" class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full bg-slate-200/80 text-slate-500 text-[9px] font-bold flex items-center justify-center leading-none">?</span>
           <div class="text-slate-500">声出し負荷</div>
           <div class="font-mono font-bold text-slate-800 text-sm mt-0.5">${sign(friend.c)}%</div>
         </div>
       `;
 
+      closeMetricExplainer('shared');
       showScreen('shared');
       renderQuadrantChart(friend.subjScore, friend.objScore, 'shared-quadrant-chart', friend.nickname);
     }
@@ -1749,6 +1854,7 @@
 
       $('res-subj-score').textContent = s.subjScore;
       $('res-obj-score').textContent = s.objScore;
+      closeMetricExplainer('res');
       renderTypeHacks('res-type-hacks', classifyType(s.subjScore, s.objScore).hacks);
 
       // Warning if vocalized during A/B
@@ -2143,6 +2249,13 @@
       e.key === 'x' || e.key === 'X' || e.code === 'KeyX' ||
       e.key === 'd' || e.key === 'D' || e.code === 'KeyD';
 
+    document.addEventListener('click', (e) => {
+      const card = e.target && typeof e.target.closest === 'function' ? e.target.closest('[data-metric-card]') : null;
+      if (card) {
+        toggleMetricExplainer(card.dataset.metricScope, card.dataset.metricCard);
+      }
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       if (!$('science-modal').classList.contains('hidden')) {
@@ -2151,6 +2264,12 @@
       }
       const tag = e.target && e.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+      const metricCard = e.target && typeof e.target.closest === 'function' ? e.target.closest('[data-metric-card]') : null;
+      if (metricCard && (e.key === 'Enter' || e.code === 'Enter' || e.key === ' ' || e.code === 'Space')) {
+        e.preventDefault();
+        toggleMetricExplainer(metricCard.dataset.metricScope, metricCard.dataset.metricCard);
+        return;
+      }
       if (state.currentScreen === 'trial' && state.awaitingResponse) {
         if (isLeftResponseKey(e)) {
           e.preventDefault();
