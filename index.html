@@ -358,6 +358,7 @@
           </div>
         </div>
         <p class="text-xs text-slate-500 leading-relaxed">※ 点数に良い・悪いはありません。高いほど「音で読む傾向」、低いほど「見た目で読む傾向」が強いことを表します。</p>
+        <div id="res-type-hacks" class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-4 space-y-2"></div>
       </div>
 
       <!-- 4-Quadrant Chart -->
@@ -469,6 +470,8 @@
         </div>
 
         <div id="shared-mini-stats" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+
+        <div id="shared-type-hacks" class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-4 space-y-2"></div>
 
         <button id="btn-shared-try-myself" type="button" class="w-full py-4 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-sm transition flex flex-col items-center">
           <span>自分も測定してみる！（約6分）</span>
@@ -1458,7 +1461,11 @@
           typeBadge: '第1象限 · 読み上げ派（一致）',
           typeTitle: '🎙️ 脳内ナレーター型',
           typeTagline: '頭の中に専属ボイスが常駐する、王道の読み上げ派',
-          typeDesc: '自分の感覚とテスト結果が見事に一致しています。文章を読むときに脳内音声（音韻ループ）をしっかり再生して意味や語順を保つタイプで、同音変換ミスや声出しブロックの影響がはっきり出ます。'
+          typeDesc: '自分の感覚とテスト結果が見事に一致しています。文章を読むときに脳内音声（音韻ループ）をしっかり再生して意味や語順を保つタイプで、同音変換ミスや声出しブロックの影響がはっきり出ます。',
+          hacks: [
+            { label: 'インプット', text: '無理に無音速読を狙うより、倍速オーディオブックやブツブツ音読が本来の回路に一番合う。校正時は「同音異義語」をスルーしがちなので字面チェックを意識すると吉。' },
+            { label: '脳内ループ対策', text: '不安や反省会が頭の中で止まらないときは、ハミングや独り言など口を動かすと（TEST C と同じ原理で）思考ループを割り込んで止めやすい。' }
+          ]
         };
       }
       if (subjScore < 50 && objScore < 50) {
@@ -1466,7 +1473,11 @@
           typeBadge: '第3象限 · 無音派（一致）',
           typeTitle: '⚡ 視覚ダイレクト型',
           typeTagline: '文字を音にせず意味へ直結させる、高速無音リーダー',
-          typeDesc: '感覚としてもデータ上も、音に変換せず見た目から直接意味をつかむ傾向が強いタイプです。同音異義語の変換ミスに騙されにくく、声出しブロックの影響も比較的小さめです。'
+          typeDesc: '感覚としてもデータ上も、音に変換せず見た目から直接意味をつかむ傾向が強いタイプです。同音異義語の変換ミスに騙されにくく、声出しブロックの影響も比較的小さめです。',
+          hacks: [
+            { label: 'インプット', text: '音声だけの長い説明より、図解・箇条書き・全体レイアウトなど「目で一望できる形」のほうが本来の処理速度を活かせる。' },
+            { label: '言語化のコツ', text: '直感やイメージのまま高速処理しているため、人に伝えるときだけ翻訳コストがかかりがち。先にキーワードや矢印を紙に書き出してから話すとスムーズ。' }
+          ]
         };
       }
       if (subjScore < 50 && objScore >= 50) {
@@ -1474,15 +1485,53 @@
           typeBadge: '第2象限 · 無自覚な音韻処理',
           typeTitle: '🕵️ 隠れラジオ型',
           typeTagline: '無音だと思いきや、脳の奥ではしっかり音に変換しているタイプ',
-          typeDesc: '「頭の中で声は聞こえない」と感じていますが、行動データ上は音韻チャンネルがしっかり稼働しています。意識には上らない圧縮された音のコードで文章を処理している可能性が高いレアタイプです。'
+          typeDesc: '「頭の中で声は聞こえない」と感じていますが、行動データ上は音韻チャンネルがしっかり稼働しています。意識には上らない圧縮された音のコードで文章を処理している可能性が高いレアタイプです。',
+          hacks: [
+            { label: '集中環境', text: '無意識の音韻処理がしっかり動いているため、歌詞ありBGMや周囲の日本語会話に気づかないうち読解力を削られやすい。集中したいときはインスト曲や環境音が◎。' },
+            { label: '思考整理', text: '頭の中だけで詰まったときは、あえて声に出して説明してみると、裏で動いている音声ルートと噛み合って一気に整理されやすい。' }
+          ]
         };
       }
       return {
         typeBadge: '第4象限 · ハイブリッド切替',
         typeTitle: '💡 冷蔵庫の電気型',
         typeTagline: '普段は声で読むのに、いざとなれば無音にも切り替えられる柔軟派',
-        typeDesc: '普段は「頭の中で喋っている」と感じていますが、高速判定や音声封鎖下では視覚ルートへ上手に切り替えられています。意識を向けた瞬間だけ脳内音声が点灯する「冷蔵庫の電気」現象が起きやすいタイプです。'
+        typeDesc: '普段は「頭の中で喋っている」と感じていますが、高速判定や音声封鎖下では視覚ルートへ上手に切り替えられています。意識を向けた瞬間だけ脳内音声が点灯する「冷蔵庫の電気」現象が起きやすいタイプです。',
+        hacks: [
+          { label: 'ハイブリッド運用', text: '普段は視覚でサクサク処理しつつ、意識すると音読モードに切り替えられる器用タイプ。流し読みはビジュアル重視、大事な文章や推敲だけあえて音読する「使い分け」が強い。' },
+          { label: '読書スピード', text: '「ちゃんと声に出して読もう」と意識しすぎると逆に減速しやすいので、まずは見出しや全体像をザッと視覚で掴むのが相性よし。' }
+        ]
       };
+    }
+
+    function renderTypeHacks(containerId, hacks) {
+      const box = $(containerId);
+      if (!box) return;
+      box.textContent = '';
+      if (!Array.isArray(hacks) || !hacks.length) return;
+
+      const heading = document.createElement('div');
+      heading.className = 'text-xs font-bold text-indigo-800';
+      heading.textContent = 'このタイプの読書・思考ライフハック';
+      box.appendChild(heading);
+
+      const list = document.createElement('ul');
+      list.className = 'space-y-1.5 text-xs text-slate-700 leading-relaxed';
+      hacks.forEach((h) => {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.className = 'text-slate-900';
+        strong.textContent = `${h.label}：`;
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(h.text));
+        list.appendChild(li);
+      });
+      box.appendChild(list);
+
+      const note = document.createElement('p');
+      note.className = 'text-[11px] text-slate-500 pt-0.5';
+      note.textContent = '※ 認知心理学の傾向をもとにしたヒントです（個人差があります）';
+      box.appendChild(note);
     }
 
     function encodeSharePayload(s) {
@@ -1536,6 +1585,7 @@
       $('shared-type-desc').textContent = cls.typeDesc;
       $('shared-subj').textContent = friend.subjScore;
       $('shared-obj').textContent = friend.objScore;
+      renderTypeHacks('shared-type-hacks', cls.hacks);
 
       $('shared-mini-stats').innerHTML = `
         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -1699,6 +1749,7 @@
 
       $('res-subj-score').textContent = s.subjScore;
       $('res-obj-score').textContent = s.objScore;
+      renderTypeHacks('res-type-hacks', classifyType(s.subjScore, s.objScore).hacks);
 
       // Warning if vocalized during A/B
       const warn = $('res-warning-banner');
